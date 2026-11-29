@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tier3-tech.github.io/sitemap.xml
