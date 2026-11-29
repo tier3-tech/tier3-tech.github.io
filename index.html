@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it | Tier Three</title>
-<meta name="description" content='FATAL: no pg_hba.conf entry for host (SQLSTATE 28000) is PostgreSQL refusing a connection because no line in pg_hba.conf matches it. What the error means, why the obvious fix can fail, and the full step-by-step fix, run and verified in a real live lab.'>
-<meta name="keywords" content="no pg_hba.conf entry for host, FATAL no pg_hba.conf entry, SQLSTATE 28000, pg_hba.conf, postgres connection refused, psql connection failed, postgres authentication failed, pg_hba.conf rejects connection, host-based authentication, pg_hba_file_rules, postgresql docker connection">
-<meta property="og:title" content='Postgres "no pg_hba.conf entry for host": what it means and how to fix it'>
-<meta property="og:description" content="The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab.">
-<meta property="og:type" content="article">
+<title>Tier Three: real labs, real servers, real fixes</title>
+<meta name="description" content="Written walkthroughs for every Tier Three video, grouped by topic. Real labs, real servers, real outputs.">
+<meta property="og:title" content="Tier Three">
+<meta property="og:description" content="Written walkthroughs for every Tier Three video, grouped by topic.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png">
-<link rel="icon" type="image/png" href="t3-logo.png">
-<link rel="apple-touch-icon" href="t3-logo.png">
+<link rel="icon" type="image/png" href="/t3-logo.png">
+<link rel="apple-touch-icon" href="/t3-logo.png">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -20,6 +19,7 @@
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
   .brand { color: #ffb220; font-weight: 800; text-decoration: none; font-size: 24px; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 6px; }
   .brand img.logo { height: 72px; width: 72px; border-radius: 12px; display: block; }
+  .topic h2 { margin-top: 36px; } .posts { list-style: none; padding: 0; } .posts li { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:14px 18px; margin:10px 0; } .posts a { font-weight:600; text-decoration:none; } .posts .d { color:#8b949e; font-size:14px; display:block; margin-top:4px; }
   img.stamp { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; margin: 36px auto 8px; }
   img.banner { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; margin: 0 0 18px; }
   main { padding: 36px 0 60px; }
@@ -47,249 +47,20 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="https://tier3-tech.github.io/"><img class="logo" src="t3-logo.png" alt="Tier Three logo">Tier Three</a></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/"><img class="logo" src="/t3-logo.png" alt="Tier Three logo">Tier Three</a></div></header>
 <main><div class="wrap">
+<h1>Real labs, real servers, real fixes</h1>
+<p>Every Tier Three video has a written walkthrough here: the error, the cause, and the fix with the real commands and outputs. Pick a topic.</p>
 
-<h1>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it</h1>
-<div class="meta">Tier Three &middot; Live lab, real server &middot; 2026-11-29</div>
-
-<p>If your terminal shows this:</p>
-
-<pre><code><span class="err">psql: error: connection to server at "SERVER_ADDRESS", port 5432 failed: FATAL:  no pg_hba.conf entry for host "CLIENT_ADDRESS", user "USER", database "DATABASE", no encryption</span></code></pre>
-
-<p>then PostgreSQL refused the connection. The server checked its client authentication file, <code>pg_hba.conf</code>, and found <strong>no line</strong> that matches your connection's type, user, database and source address together, so it rejected the login before asking for a password. The error carries SQLSTATE <code>28000</code>. People usually search for it as <em>"no pg_hba.conf entry for host"</em>, <em>"FATAL: no pg_hba.conf entry"</em>, <em>"psql connection failed"</em> or <em>"postgres authentication failed"</em>, and every client and driver (psql, pgAdmin, JDBC, psycopg, Prisma and the rest) hits the same check, because they all go through the same file.</p>
-
-<p>This post explains what the error means, why the obvious fix can fail, and the full fix, step by step, with the real commands and the real outputs from a lab we built and ran. The <a href="https://youtu.be/8MH8IKakHm0">companion video</a> shows the same fix recorded from one real session in the lab, in the order it happened, with the clock visible on screen.</p>
-
-<h2>Why "no pg_hba.conf entry for host" happens</h2>
-
-<p><code>pg_hba.conf</code> (host-based authentication) is the list of rules PostgreSQL checks on every incoming connection. The server reads it <strong>from the top</strong>, and the <strong>first line that matches</strong> the connection type (<code>local</code> or <code>host</code>), the database, the user and the client address decides everything. After that line, it reads no more.</p>
-
-<p>So there are exactly two ways this goes wrong:</p>
-
-<ul>
-  <li><strong>No line matches at all.</strong> The server falls off the end of the file and answers <span class="err"><code>FATAL: no pg_hba.conf entry for host ...</code></span> (SQLSTATE <code>28000</code>). This is the error in the title.</li>
-  <li><strong>The wrong line matches first.</strong> An earlier, broader line (for example a <code>reject</code>) catches the connection before your new allow line is ever read, and the server answers <span class="err"><code>FATAL: pg_hba.conf rejects connection for host ...</code></span> (also SQLSTATE <code>28000</code>).</li>
+<section class="topic" id="postgresql">
+<h2>PostgreSQL</h2>
+<ul class="posts">
+  <li><a href="/postgres/no-pg-hba-conf-entry-for-host/">Postgres "no pg_hba.conf entry for host" (SQLSTATE 28000): what it means and how to fix it</a><span class="d">Why the connection is refused and the step-by-step fix, run in a live lab.</span></li>
 </ul>
-
-<p>The lab below shows both failures on a real server, and the fix for each.</p>
-
-<h2>The lab</h2>
-
-<p>Everything below ran on a real PostgreSQL 16 server in Docker, on a throwaway lab network in the <code>192.0.2.0/24</code> documentation range: the server container <code>pg</code> at <code>192.0.2.10</code>, a second container on the same network as the client (it gets <code>192.0.2.2</code>), user <code>app</code>, database <code>appdb</code>. We built and prepared the lab ourselves, every command was really run, and every output below is the real output, recorded from one real session in the lab, in the order it happened, with the clock visible on screen. The fix shown here was tested and verified in this lab. In the video the commands were typed by a script into a real terminal; nothing is staged or faked, and no output is edited.</p>
-
-<h2>Step 1: start a real server</h2>
-
-<pre><code>$ docker run -d --name pg --network labnet --ip 192.0.2.10 \
-    -e POSTGRES_USER=app -e POSTGRES_PASSWORD=labpass -e POSTGRES_DB=appdb \
-    postgres:16 -c log_connections=on
-dfa8a7f52660be6ee4df3f8b0286f313b1f28809628e519af2901ef1cb3697dc
-
-$ until [ "$(docker logs pg 2>&1 | grep -c "ready to accept connections")" -ge 2 ]; do sleep 1; done; \
-  docker ps --filter name=pg --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
-NAMES     IMAGE         STATUS
-pg        postgres:16   Up 7 seconds</code></pre>
-
-<p><code>log_connections=on</code> makes the server log every connection, including which line of <code>pg_hba.conf</code> authenticated it. That becomes useful in a moment.</p>
-
-<h2>Step 2: three connections that look the same</h2>
-
-<p>This is the <code>pg_hba.conf</code> we start with, printed with line numbers. The numbers matter later:</p>
-
-<pre><code>$ cat -n hba.start
-     1  # TYPE  DATABASE  USER  ADDRESS        METHOD
-     2  local   all       all                  trust
-     3  host    all       all   127.0.0.1/32   scram-sha-256
-     4  host    all       all   127.0.0.0/8    md5</code></pre>
-
-<pre><code>$ docker cp hba.start pg:/var/lib/postgresql/data/pg_hba.conf &amp;&amp; \
-  docker exec pg psql -U app -d appdb -Atc 'select pg_reload_conf()'
-Successfully copied 187B (transferred 2.05kB) to pg:/var/lib/postgresql/data/pg_hba.conf
-t</code></pre>
-
-<p>The reload prints <code>t</code> (true): the server re-read the file. No restart is needed for <code>pg_hba.conf</code> changes. Now three connections that look almost identical:</p>
-
-<pre><code>$ docker exec pg psql -U app -d appdb -c "select 'unix socket' as via, inet_client_addr() as from_addr"
-     via     | from_addr
--------------+-----------
- unix socket |
-(1 row)
-
-$ docker exec -e PGPASSWORD=labpass pg psql -h 127.0.0.1 -U app -d appdb -c "select '127.0.0.1' as via, inet_client_addr() as from_addr"
-    via    | from_addr
------------+-----------
- 127.0.0.1 | 127.0.0.1
-(1 row)
-
-$ docker exec -e PGPASSWORD=labpass pg psql -h 127.0.0.2 -U app -d appdb -c "select '127.0.0.2' as via, inet_client_addr() as from_addr"
-    via    | from_addr
------------+-----------
- 127.0.0.2 | 127.0.0.1
-(1 row)</code></pre>
-
-<p>Connection one goes over the unix socket, so it matches the <code>local</code> line and there is no client address at all. Connections two and three go over TCP, and notice the third one: we connected <em>to</em> 127.0.0.2, but the server still sees the client as 127.0.0.1, because both come from the same loopback source. The log confirms it: both TCP connections were authenticated by line 3, and the trusted socket connection logs nothing:</p>
-
-<pre><code>2026-11-29 11:15:24.582 UTC [87] LOG:  connection authenticated: identity="app" method=scram-sha-256 (/var/lib/postgresql/data/pg_hba.conf:3)
-2026-11-29 11:15:31.140 UTC [94] LOG:  connection authenticated: identity="app" method=scram-sha-256 (/var/lib/postgresql/data/pg_hba.conf:3)</code></pre>
-
-<h2>Step 3: the failure, "no pg_hba.conf entry for host"</h2>
-
-<p>Now a second container on the same lab network connects to the server. This time the client address is <code>192.0.2.2</code>, which no line in the file covers:</p>
-
-<pre><code>$ PGIP=$(docker inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}" pg); echo "server address: $PGIP"
-server address: 192.0.2.10
-
-$ docker run --rm --network labnet -e PGPASSWORD=labpass postgres:16 \
-    psql -h $PGIP -U app -d appdb -c "select 1"
-<span class="err">psql: error: connection to server at "192.0.2.10", port 5432 failed: FATAL:  no pg_hba.conf entry for host "192.0.2.2", user "app", database "appdb", no encryption</span>
-
-$ docker logs pg 2>&amp;1 | grep 'no pg_hba.conf entry'
-<span class="err">2026-11-29 11:15:50.214 UTC [96] FATAL:  no pg_hba.conf entry for host "192.0.2.2", user "app", database "appdb", no encryption</span></code></pre>
-
-<p>That is the error from the title, on a real server: the connection type (<code>host</code>), database (<code>appdb</code>), user (<code>app</code>) and address (<code>192.0.2.2</code>) matched no line, so the server refused the connection before authentication even started. No password would have helped.</p>
-
-<h2>Step 4: the obvious fix, and why it fails</h2>
-
-<p>The usual advice is "add a line for your host at the bottom of pg_hba.conf". To show why that alone is not always enough, we first install a rule you will often find already sitting in real files: a broad <code>reject</code> for the whole network, at line 5:</p>
-
-<pre><code>$ cat -n hba.inherited
-     1  # TYPE  DATABASE  USER  ADDRESS        METHOD
-     2  local   all       all                  trust
-     3  host    all       all   127.0.0.1/32   scram-sha-256
-     4  host    all       all   127.0.0.0/8    md5
-     5  host    all       all   192.0.2.0/24  reject</code></pre>
-
-<p>Now the obvious fix: append an allow line for user <code>app</code> on database <code>appdb</code> from that network. It becomes line 6:</p>
-
-<pre><code>$ echo 'host    appdb     app   192.0.2.0/24  scram-sha-256' &gt;&gt; hba.inherited; cat -n hba.inherited
-     1  # TYPE  DATABASE  USER  ADDRESS        METHOD
-     2  local   all       all                  trust
-     3  host    all       all   127.0.0.1/32   scram-sha-256
-     4  host    all       all   127.0.0.0/8    md5
-     5  host    all       all   192.0.2.0/24  reject
-     6  host    appdb     app   192.0.2.0/24  scram-sha-256
-
-$ docker cp hba.inherited pg:/var/lib/postgresql/data/pg_hba.conf &amp;&amp; \
-  docker exec pg psql -U app -d appdb -Atc 'select pg_reload_conf()'
-t
-
-$ docker run --rm --network labnet -e PGPASSWORD=labpass postgres:16 \
-    psql -h $PGIP -U app -d appdb -c "select 1"
-<span class="err">psql: error: connection to server at "192.0.2.10", port 5432 failed: FATAL:  pg_hba.conf rejects connection for host "192.0.2.2", user "app", database "appdb", no encryption</span></code></pre>
-
-<p>Still failing, but with a <strong>different message</strong>: <code>pg_hba.conf rejects connection</code>. The server did find a matching line: the <code>reject</code> at line 5. It matched first, and the server stopped reading. Our allow line at line 6 was never even looked at.</p>
-
-<h2>Step 5: first match wins, so move the line up</h2>
-
-<p>The whole rule is: <strong>the first matching line wins</strong>. The allow line has to come <em>before</em> the reject. We build a new file with line 6 moved up to line 5, install it and reload:</p>
-
-<pre><code>$ { sed -n 1,4p hba.inherited; sed -n 6p hba.inherited; sed -n 5p hba.inherited; } &gt; hba.fixed; cat -n hba.fixed
-     1  # TYPE  DATABASE  USER  ADDRESS        METHOD
-     2  local   all       all                  trust
-     3  host    all       all   127.0.0.1/32   scram-sha-256
-     4  host    all       all   127.0.0.0/8    md5
-     5  host    appdb     app   192.0.2.0/24  scram-sha-256
-     6  host    all       all   192.0.2.0/24  reject
-
-$ docker cp hba.fixed pg:/var/lib/postgresql/data/pg_hba.conf &amp;&amp; \
-  docker exec pg psql -U app -d appdb -Atc 'select pg_reload_conf()'
-t
-
-$ docker run --rm --network labnet -e PGPASSWORD=labpass postgres:16 \
-    psql -h $PGIP -U app -d appdb -c "select 1 as it_works, inet_client_addr() as from_addr"
- it_works | from_addr
-----------+-----------
-        1 | 192.0.2.2
-(1 row)</code></pre>
-
-<p><span class="ok">It works.</span> Same client, same address <code>192.0.2.2</code>, and no restart: a reload was enough, and the container uptime confirms it was never restarted. Not every setting works that way, though. The <code>context</code> column in <code>pg_settings</code> tells you which changes need a restart:</p>
-
-<pre><code>$ docker exec pg psql -U app -d appdb -c "select name, setting, context from pg_settings where name in ('listen_addresses','port','max_connections','ssl','log_connections','hba_file') order by context, name"
-       name       |               setting                |      context
-------------------+--------------------------------------+-------------------
- hba_file         | /var/lib/postgresql/data/pg_hba.conf | postmaster
- listen_addresses | *                                    | postmaster
- max_connections  | 100                                  | postmaster
- port             | 5432                                 | postmaster
- ssl              | off                                  | sighup
- log_connections  | on                                   | superuser-backend
-(6 rows)</code></pre>
-
-<p>Rows marked <code>postmaster</code> (<code>listen_addresses</code>, <code>port</code>, <code>max_connections</code>, the <code>hba_file</code> path) need a full restart. A <code>sighup</code> row like <code>ssl</code> only needs a reload, and <code>log_connections</code> applies to new connections. The <code>pg_hba.conf</code> file itself is read on every reload.</p>
-
-<h2>Step 6: check the file without guessing, pg_hba_file_rules</h2>
-
-<p>You do not have to guess what the server read. The <code>pg_hba_file_rules</code> view lists every rule with its line number and an <code>error</code> column:</p>
-
-<pre><code>$ docker exec pg psql -U app -d appdb -c 'select line_number, type, database, user_name, address, auth_method, error from pg_hba_file_rules order by line_number'
- line_number | type  | database | user_name |  address  |  auth_method  | error
--------------+-------+----------+-----------+-----------+---------------+-------
-           2 | local | {all}    | {all}     |           | trust         |
-           3 | host  | {all}    | {all}     | 127.0.0.1 | scram-sha-256 |
-           4 | host  | {all}    | {all}     | 127.0.0.0 | md5           |
-           5 | host  | {appdb}  | {app}     | 192.0.2.0 | scram-sha-256 |
-           6 | host  | {all}    | {all}     | 192.0.2.0 | reject        |
-(5 rows)</code></pre>
-
-<p>The view even catches mistakes <em>before</em> they take effect. We break the file on purpose with a misspelled method, <code>scram-sha-257</code>, and copy it in without reloading, so the server keeps running on the good rules:</p>
-
-<pre><code>$ cp hba.fixed hba.broken; echo 'host    appdb     app   10.0.0.0/8     scram-sha-257' &gt;&gt; hba.broken; tail -n 2 hba.broken
-host    all       all   192.0.2.0/24  reject
-host    appdb     app   10.0.0.0/8     scram-sha-257
-
-$ docker cp hba.broken pg:/var/lib/postgresql/data/pg_hba.conf
-
-$ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error from pg_hba_file_rules where error is not null'
- line_number | auth_method |                     error
--------------+-------------+-----------------------------------------------
-           7 |             | invalid authentication method "scram-sha-257"
-(1 row)</code></pre>
-
-<p>The view shows the problem line and why it is invalid. Restore the good file, and the count of rules with errors is zero:</p>
-
-<pre><code>$ docker cp hba.fixed pg:/var/lib/postgresql/data/pg_hba.conf &amp;&amp; \
-  docker exec pg psql -U app -d appdb -c 'select count(*) as rules_with_errors from pg_hba_file_rules where error is not null'
- rules_with_errors
--------------------
- <span class="ok">0</span>
-(1 row)</code></pre>
-
-<h2>The rule, and how to fix your case</h2>
-
-<p>PostgreSQL reads <code>pg_hba.conf</code> from the top, and the first line that matches the connection type, database, user and address decides everything. After that, it reads no more.</p>
-
-<ul>
-  <li>When you see <code>no pg_hba.conf entry for host</code>: add a line for your user, database and client address, and put it <strong>above</strong> anything broader that could match first. Then reload (<code>select pg_reload_conf()</code>, or <code>pg_ctl reload</code>, or <code>systemctl reload postgresql</code>).</li>
-  <li>When you see <code>pg_hba.conf rejects connection</code>: an earlier line is already catching you. Find it with <code>pg_hba_file_rules</code>, and move your allow line above it.</li>
-  <li>After any edit, check <code>select * from pg_hba_file_rules where error is not null</code> before you reload.</li>
-</ul>
-
-<p>A typical fix line for an app server at 10.0.0.15, user <code>app</code>, database <code>appdb</code>:</p>
-
-<pre><code>host    appdb     app   10.0.0.15/32   scram-sha-256</code></pre>
-
-<p>Keep the line as narrow as you can: a single address beats a subnet, and a named database and user beat <code>all</code>.</p>
-
-<div class="video">
-  <h3 style="margin-top:0">Watch it happen live</h3>
-  <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded from one real session in the lab, in the order it happened, with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
-  <a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a>
-</div>
-
-<img class="stamp" src="t3-stamp.png" alt="Tier Three: TICKET CLOSED." loading="lazy">
-
-<h2>Sources</h2>
-<ul>
-  <li><a href="https://www.postgresql.org/docs/current/auth-pg-hba-conf.html">PostgreSQL documentation: The pg_hba.conf File</a></li>
-  <li><a href="https://www.postgresql.org/docs/current/view-pg-hba-file-rules.html">PostgreSQL documentation: pg_hba_file_rules</a></li>
-  <li><a href="https://www.postgresql.org/docs/current/view-pg-settings.html">PostgreSQL documentation: pg_settings</a></li>
-</ul>
-
-<p class="tags">
-<span>#PostgreSQL</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
-</p>
+</section>
+<!-- NEW-TOPIC-HERE -->
 
 </div></main>
-<footer class="site"><div class="wrap"><img class="banner" src="t3-banner.png" alt="Tier Three banner" loading="lazy">Tier Three &middot; Real labs, real servers, real outputs. &middot; <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> &middot; <a href="https://github.com/tier3-tech">GitHub</a></div></footer>
+<footer class="site"><div class="wrap"><img class="banner" src="/t3-banner.png" alt="Tier Three banner" loading="lazy">Tier Three &middot; Real labs, real servers, real outputs. &middot; <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> &middot; <a href="https://github.com/tier3-tech">GitHub</a></div></footer>
 </body>
 </html>
