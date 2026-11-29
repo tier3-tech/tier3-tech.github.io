@@ -9,13 +9,18 @@
 <meta property="og:title" content='Postgres "no pg_hba.conf entry for host": what it means and how to fix it'>
 <meta property="og:description" content="The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png">
+<link rel="icon" type="image/png" href="t3-logo.png">
+<link rel="apple-touch-icon" href="t3-logo.png">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #0d1117; color: #c9d1d9; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   header.site { border-bottom: 1px solid #21262d; padding: 18px 0; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-  .brand { color: #58a6ff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+  .brand { color: #58a6ff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 10px; }
+  .brand img.logo { height: 34px; width: 34px; border-radius: 7px; display: block; }
+  img.banner { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; margin: 0 0 18px; }
   main { padding: 36px 0 60px; }
   h1 { font-size: 30px; line-height: 1.25; color: #f0f6fc; margin: 10px 0 6px; }
   h2 { font-size: 23px; color: #f0f6fc; margin: 42px 0 12px; border-bottom: 1px solid #21262d; padding-bottom: 6px; }
@@ -41,7 +46,7 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="https://tier3-tech.github.io/">Tier Three</a></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="https://tier3-tech.github.io/"><img class="logo" src="t3-logo.png" alt="Tier Three logo">Tier Three</a></div></header>
 <main><div class="wrap">
 
 <h1>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it</h1>
@@ -53,7 +58,7 @@
 
 <p>then PostgreSQL refused the connection. The server checked its client authentication file, <code>pg_hba.conf</code>, and found <strong>no line</strong> that matches your connection's type, user, database and source address together, so it rejected the login before asking for a password. The error carries SQLSTATE <code>28000</code>. People usually search for it as <em>"no pg_hba.conf entry for host"</em>, <em>"FATAL: no pg_hba.conf entry"</em>, <em>"psql connection failed"</em> or <em>"postgres authentication failed"</em>, and every client and driver (psql, pgAdmin, JDBC, psycopg, Prisma and the rest) hits the same check, because they all go through the same file.</p>
 
-<p>This post explains what the error means, why the obvious fix can fail, and the full fix, step by step, with the real commands and the real outputs from a lab we built and ran. The <a href="https://youtu.be/8MH8IKakHm0">companion video</a> shows the same fix recorded live, in real time, in the order it happened.</p>
+<p>This post explains what the error means, why the obvious fix can fail, and the full fix, step by step, with the real commands and the real outputs from a lab we built and ran. The <a href="https://youtu.be/8MH8IKakHm0">companion video</a> shows the same fix recorded from one real session in the lab, in the order it happened, with the clock visible on screen.</p>
 
 <h2>Why "no pg_hba.conf entry for host" happens</h2>
 
@@ -70,7 +75,7 @@
 
 <h2>The lab</h2>
 
-<p>Everything below ran on a real PostgreSQL 16 server in Docker, on a throwaway lab network in the <code>192.0.2.0/24</code> documentation range: the server container <code>pg</code> at <code>192.0.2.10</code>, a second container on the same network as the client (it gets <code>192.0.2.2</code>), user <code>app</code>, database <code>appdb</code>. We built and prepared the lab ourselves, every command was really run, and every output below is the real output, recorded in real time in the order it happened, with the clock visible on screen in the video. The fix shown here was tested and verified in this lab. In the video the commands were typed by a script into a real terminal; nothing is staged or faked, and no output is edited.</p>
+<p>Everything below ran on a real PostgreSQL 16 server in Docker, on a throwaway lab network in the <code>192.0.2.0/24</code> documentation range: the server container <code>pg</code> at <code>192.0.2.10</code>, a second container on the same network as the client (it gets <code>192.0.2.2</code>), user <code>app</code>, database <code>appdb</code>. We built and prepared the lab ourselves, every command was really run, and every output below is the real output, recorded from one real session in the lab, in the order it happened, with the clock visible on screen. The fix shown here was tested and verified in this lab. In the video the commands were typed by a script into a real terminal; nothing is staged or faked, and no output is edited.</p>
 
 <h2>Step 1: start a real server</h2>
 
@@ -266,7 +271,7 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 
 <div class="video">
   <h3 style="margin-top:0">Watch it happen live</h3>
-  <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded in real time in the order it happened, with the clock on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
+  <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded from one real session in the lab, in the order it happened, with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
   <a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a>
 </div>
 
@@ -282,6 +287,6 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 </p>
 
 </div></main>
-<footer class="site"><div class="wrap">Tier Three &middot; Real labs, real servers, real outputs. &middot; <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> &middot; <a href="https://github.com/tier3-tech">GitHub</a></div></footer>
+<footer class="site"><div class="wrap"><img class="banner" src="t3-banner.png" alt="Tier Three banner" loading="lazy">Tier Three &middot; Real labs, real servers, real outputs. &middot; <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> &middot; <a href="https://github.com/tier3-tech">GitHub</a></div></footer>
 </body>
 </html>
