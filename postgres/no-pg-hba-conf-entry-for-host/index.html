@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:url" content="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png">
+<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Postgres no pg_hba.conf entry for host: what it means and how to fix it | Tier Three"><meta name="twitter:description" content="The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Postgres no pg_hba.conf entry for host: what it means and how to fix it","description":"The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab.","datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/","image":"https://tier3-tech.github.io/t3-banner.png","author":{"@type":"Organization","name":"Tier Three"},"publisher":{"@type":"Organization","name":"Tier Three"}},{"@context":"https://schema.org","@type":"VideoObject","name":"Postgres: no pg_hba.conf entry for host | Live Lab, Real Server","description":"A live PostgreSQL lab explaining and fixing the FATAL no pg_hba.conf entry for host error, including the first-match rule and tested fix.","thumbnailUrl":"https://i.ytimg.com/vi/8MH8IKakHm0/hqdefault.jpg","uploadDate":"2026-11-29","embedUrl":"https://www.youtube-nocookie.com/embed/8MH8IKakHm0","contentUrl":"https://youtu.be/8MH8IKakHm0"}]</script>
 <link rel="icon" type="image/png" href="/t3-logo.png">
 <link rel="apple-touch-icon" href="/t3-logo.png">
 <style>
@@ -51,7 +51,7 @@
 <body>
 <header class="site"><div class="wrap"><a class="brand" href="https://tier3-tech.github.io/"><img class="logo" src="/t3-logo.png" alt="Tier Three logo">Tier Three</a></div></header>
 <main><div class="wrap">
-<p class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/#postgresql">PostgreSQL</a></p>
+<nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="https://tier3-tech.github.io/">Blog home</a> / <a href="https://tier3-tech.github.io/postgres/">PostgreSQL</a></nav>
 
 <h1>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it</h1>
 <div class="meta">Tier Three &middot; Live lab, real server &middot; 2026-11-29</div>
@@ -276,7 +276,7 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 <div class="video">
   <h3 style="margin-top:0">Watch it happen live</h3>
   <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded from one real session in the lab, in the order it happened, with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
-  <a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a>
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/8MH8IKakHm0" title="Postgres: no pg_hba.conf entry for host | Live Lab, Real Server" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p><a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a></p>
 </div>
 
 <img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED." loading="lazy">
