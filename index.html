@@ -18,8 +18,9 @@
   body { margin: 0; background: #0d1117; color: #c9d1d9; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   header.site { border-bottom: 1px solid #21262d; padding: 18px 0; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-  .brand { color: #58a6ff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 10px; }
-  .brand img.logo { height: 34px; width: 34px; border-radius: 7px; display: block; }
+  .brand { color: #ffb220; font-weight: 800; text-decoration: none; font-size: 24px; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 6px; }
+  .brand img.logo { height: 72px; width: 72px; border-radius: 12px; display: block; }
+  img.stamp { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; margin: 36px auto 8px; }
   img.banner { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; margin: 0 0 18px; }
   main { padding: 36px 0 60px; }
   h1 { font-size: 30px; line-height: 1.25; color: #f0f6fc; margin: 10px 0 6px; }
@@ -274,6 +275,8 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
   <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded from one real session in the lab, in the order it happened, with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
   <a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a>
 </div>
+
+<img class="stamp" src="t3-stamp.png" alt="Tier Three: TICKET CLOSED." loading="lazy">
 
 <h2>Sources</h2>
 <ul>
