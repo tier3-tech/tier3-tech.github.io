@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three</title>
+<meta name="description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<link rel="canonical" href="https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three">
+<meta property="og:description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<meta property="og:url" content="https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/">
+<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three">
+<meta name="twitter:description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Git: fatal: detected dubious ownership in repository, and how to fix it","description":"Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/","image":"https://tier3-tech.github.io/t3-banner.png","author":{"@type":"Organization","name":"Tier Three"},"publisher":{"@type":"Organization","name":"Tier Three"}}</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0d1117; color:#c9d1d9; font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+header.site { border-bottom:1px solid #21262d; padding:18px 0; }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+.brand { color:#ffb220; font-weight:800; text-decoration:none; font-size:24px; letter-spacing:.3px; display:inline-flex; align-items:center; gap:6px; }
+.brand img.logo { height:72px; width:72px; border-radius:12px; display:block; }
+main { padding:36px 0 60px; }
+h1 { font-size:30px; line-height:1.25; color:#f0f6fc; margin:10px 0 6px; }
+h2 { font-size:23px; color:#f0f6fc; margin:42px 0 12px; border-bottom:1px solid #21262d; padding-bottom:6px; }
+h3 { font-size:19px; color:#f0f6fc; margin:26px 0 8px; }
+p { margin:14px 0; }
+a { color:#58a6ff; }
+.meta { color:#8b949e; font-size:14px; margin-bottom:28px; }
+code { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:1px 6px; font: 14px/1.5 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; color:#e6edf3; }
+pre { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:14px 16px; overflow-x:auto; }
+pre.session { overflow-x:visible; overflow-wrap:anywhere; white-space:pre-wrap; }
+pre code { background:none; border:none; padding:0; font-size:13.5px; line-height:1.55; white-space:pre; }
+.err { color:#ff7b72; }
+.ok { color:#3fb950; }
+.note { background:#161b22; border-left:3px solid #58a6ff; border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; }
+.warn { border-left-color:#d29922; }
+.posts { list-style:none; padding:0; }
+.posts li { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:14px 18px; margin:10px 0; }
+.posts a { font-weight:600; text-decoration:none; }
+.posts .d { color:#8b949e; font-size:14px; display:block; margin-top:4px; }
+.video { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:18px 20px; margin:24px 0; }
+.video a.btn { display:inline-block; background:#238636; color:#fff; text-decoration:none; font-weight:600; padding:10px 18px; border-radius:8px; margin-top:8px; }
+.video-placeholder { background:#090b0d; border:1px solid #30363d; border-radius:8px; color:#8b949e; display:grid; place-items:center; min-height:260px; margin-top:16px; text-align:center; }
+
+img.stamp { display:block; width:100%; max-width:560px; height:auto; border-radius:10px; margin:36px auto 8px; }
+img.banner { display:block; width:100%; max-width:100%; height:auto; border-radius:10px; margin:0 0 18px; }
+footer.site { border-top:1px solid #21262d; padding:24px 0 40px; color:#8b949e; font-size:14px; }
+.tags { color:#8b949e; font-size:14px; line-height:2; }
+.tags span { background:#161b22; border:1px solid #21262d; border-radius:20px; padding:2px 12px; margin-right:6px; white-space:nowrap; display:inline-block; margin-bottom:6px; }
+@media(max-width:600px) { h1{font-size:26px} body{font-size:16px} }
+</style></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-logo.png" alt="">Tier Three</a></div></header>
+<main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/git/">Git</a></nav>
+<h1>Git: fatal: detected dubious ownership in repository, and how to fix it</h1>
+<div class="meta">Tier Three · Live Lab · Git 2.56.0</div>
+<p>If Git stops with a “dubious ownership” fatal error when you run a command in a repository, it is checking who owns the working tree and its Git metadata. The protection prevents Git from trusting repository configuration owned by another user. This often appears on shared servers, CI runners, WSL, network shares, and Docker bind mounts.</p>
+<p>This walkthrough explains why Git reports the error and tests the fixes, with real commands and outputs from a lab we built and ran. The companion video on the <a href="https://www.youtube.com/@TierThreeTech">Tier Three channel</a> shows the same fix recorded from one real session in the lab, in the order it happened, with the clock visible on screen.</p>
+<h2>Why Git reports dubious ownership</h2>
+<p>Git can stop with this fatal error when it does not trust the ownership of a repository. The security change in Git 2.35.2 also stops its search for a top-level <code>.git</code> directory when ownership changes. This addresses CVE-2022-24765, where on a shared machine another user could put a parent <code>.git</code> configuration that Git might read; some config settings can run commands.</p>
+<h2>Recorded lab session</h2>
+<pre><code># Lab: two users. dev owns the repository, ci runs git
+dev$ git --version
+git version 2.56.0
+
+dev$ mkdir /srv/app &amp;&amp; cd /srv/app &amp;&amp; git init &amp;&amp; echo hello &gt; README &amp;&amp; git add README &amp;&amp; git commit -m first
+Initialized empty Git repository in /srv/app/.git/
+[main (root-commit) 7b9bd5a] first
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README
+
+dev$ ls -ld /srv/app /srv/app/.git
+drwxr-xr-x 3 dev dev 4096 Nov 29 14:20 /srv/app
+drwxr-xr-x 7 dev dev 4096 Nov 29 14:20 /srv/app/.git
+
+ci$ id
+uid=1002(ci) gid=1003(ci) groups=1003(ci)
+
+# Reproduce the error: ci runs git status in a repository owned by dev
+ci$ cd /srv/app &amp;&amp; git status
+fatal: detected dubious ownership in repository at '/srv/app'
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory /srv/app
+
+# The wrong fix: safe.directory '*' (turns the protection off everywhere)
+ci$ git config --global --add safe.directory '*'
+
+ci$ cd /srv/app &amp;&amp; git status
+On branch main
+nothing to commit, working tree clean
+
+ci$ git config --global --get-all safe.directory
+*
+
+ci$ git config --global --unset-all safe.directory; cd /srv/app &amp;&amp; git status
+fatal: detected dubious ownership in repository at '/srv/app'
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory /srv/app
+
+# The right fix: one scoped path
+ci$ git config --global --add safe.directory /srv/app
+
+ci$ cd /srv/app &amp;&amp; git status
+On branch main
+nothing to commit, working tree clean
+
+ci$ git config --global --get-all safe.directory
+/srv/app
+
+# The better fix: fix the ownership
+ci$ git config --global --unset-all safe.directory
+
+admin$ sudo chown -R ci:ci /srv/app
+
+ci$ cd /srv/app &amp;&amp; git status
+On branch main
+nothing to commit, working tree clean
+
+ci$ echo &quot;entries: $(git config --global --get-all safe.directory | wc -l)&quot;
+entries: 0
+
+# sudo and SUDO_UID: give the folder back to dev first
+admin$ sudo chown -R dev:dev /srv/app
+
+dev$ cd /srv/app &amp;&amp; sudo git status; sudo env -u SUDO_UID git status
+On branch main
+nothing to commit, working tree clean
+fatal: detected dubious ownership in repository at '/srv/app'
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory /srv/app
+
+# Docker: the container user is not the folder owner
+dev$ cd /srv/app &amp;&amp; docker run --rm -v &quot;$PWD&quot;:/work -w /work alpine/git status
+fatal: detected dubious ownership in repository at '/work'
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory /work
+
+dev$ cd /srv/app &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work alpine/git status
+On branch main
+nothing to commit, working tree clean
+
+dev$ cd /srv/app &amp;&amp; docker run --rm -v &quot;$PWD&quot;:/work -w /work --entrypoint sh alpine/git -c 'git config --global --add safe.directory /work &amp;&amp; git status'
+On branch main
+nothing to commit, working tree clean
+
+# done</code></pre>
+<h2>What the tests show</h2>
+<p>The lab first reproduces the error with <code>ci</code> running Git against <code>dev</code>'s repository. The wildcard <code>safe.directory</code> entry makes the command succeed but disables the ownership protection broadly. The scoped entry trusts only <code>/srv/app</code>. Changing ownership to <code>ci</code> avoids a Git exception, and the session verifies the global list is empty. The final tests show the <code>SUDO_UID</code> behavior and the Docker bind-mount ownership mismatch.</p>
+<div class="note warn"><strong>Check before applying:</strong> confirm which account owns the checkout and which account needs access. Do not recursively change ownership on a shared path unless that is intended for all its files.</div>
+<h2>Video</h2>
+<div class="video"><h3 style="margin-top:0">Video goes live today</h3><p>The companion video is published on the Tier Three YouTube channel today. Narration uses a synthetic voice. The commands and outputs are from the real lab.</p></div>
+<h2>Sources</h2><ul><li><a href="https://github.blog/open-source/git/git-security-vulnerability-announced/">GitHub: Git security vulnerability announced</a></li><li><a href="https://github.com/git/git/blob/v2.35.2/Documentation/RelNotes/2.35.2.txt">Git 2.35.2 release notes</a></li><li><a href="https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory">Git configuration: safe.directory</a></li></ul>
+<p class="tags"><span>#Git</span> <span>#dubious ownership</span> <span>#fatal detected dubious ownership</span> <span>#safe.directory</span> <span>#CVE-2022-24765</span> <span>#Git error</span> <span>#CI runner</span> <span>#Docker bind mount</span> <span>#WSL</span></p>
+<img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main>
+<footer class="site"><div class="wrap"><img class="banner" src="/t3-banner.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer>
+</body></html>
