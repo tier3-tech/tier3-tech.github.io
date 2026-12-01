@@ -11,4 +11,8 @@
  <url><loc>https://tier3-tech.github.io/docker/docker-group-root/</loc></url>
  <url><loc>https://tier3-tech.github.io/nginx/</loc></url>
  <url><loc>https://tier3-tech.github.io/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/</loc></url>
+ <url><loc>https://tier3-tech.github.io/pip/</loc></url>
+ <url><loc>https://tier3-tech.github.io/pip/pip-error-externally-managed-environment/</loc></url>
+ <url><loc>https://tier3-tech.github.io/ssh/</loc></url>
+ <url><loc>https://tier3-tech.github.io/ssh/unprotected-private-key-file-permissions-too-open/</loc></url>
 </urlset>
