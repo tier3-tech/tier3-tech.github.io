@@ -49,12 +49,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="https://tier3-tech.github.io/"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header>
 <main><div class="wrap">
-<nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="https://tier3-tech.github.io/">Blog home</a> / <a href="https://tier3-tech.github.io/postgres/">PostgreSQL</a></nav>
+<nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/postgres/">PostgreSQL</a></nav>
 
 <h1>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it</h1>
-<div class="meta">Tier Three &middot; Live lab, real server &middot; 2026-11-29</div>
+<div class="meta">Tier Three · Live Lab · PostgreSQL 16</div>
 
 <p>If your terminal shows this:</p>
 
@@ -275,7 +275,7 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 
 <div class="video">
   <h3 style="margin-top:0">Watch it happen live</h3>
-  <p style="margin-bottom:0">The companion video runs this exact lab on the real server, recorded from one real session in the lab, in the order it happened, with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>.</p>
+  <p style="margin-bottom:0">The companion video runs this exact lab, recorded from one real session, in the order it happened with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>. Narration uses a synthetic voice. Commands and outputs shown are from the lab run.</p>
   <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/8MH8IKakHm0" title="Postgres: no pg_hba.conf entry for host | Live Lab, Real Server" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p><a class="btn" href="https://youtu.be/8MH8IKakHm0">Watch the video on YouTube</a></p>
 </div>
 
@@ -288,11 +288,10 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
   <li><a href="https://www.postgresql.org/docs/current/view-pg-settings.html">PostgreSQL documentation: pg_settings</a></li>
 </ul>
 
-<p class="tags">
-<span>#PostgreSQL</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
+<p class="tags"><span>#PostgreSQL</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
 </p>
 
 </div></main>
-<footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three banner" loading="lazy">Tier Three &middot; Real labs, real servers, real outputs. &middot; <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> &middot; <a href="https://github.com/tier3-tech">GitHub</a></div></footer>
+<footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer>
 </body>
 </html>
