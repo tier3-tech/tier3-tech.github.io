@@ -281,6 +281,7 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 
 <img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED." loading="lazy">
 
+<h2>Video chapters</h2><ul><li><a href="https://youtu.be/8MH8IKakHm0?t=0">0:00</a> Who is allowed in?</li><li><a href="https://youtu.be/8MH8IKakHm0?t=21">0:21</a> The setup: client to server on 5432</li><li><a href="https://youtu.be/8MH8IKakHm0?t=36">0:36</a> pg_hba.conf: first match wins</li><li><a href="https://youtu.be/8MH8IKakHm0?t=65">1:05</a> The failure: no pg_hba.conf entry</li><li><a href="https://youtu.be/8MH8IKakHm0?t=95">1:35</a> Step 1: start Postgres in Docker</li><li><a href="https://youtu.be/8MH8IKakHm0?t=184">3:04</a> Step 2: three connections that look the same</li><li><a href="https://youtu.be/8MH8IKakHm0?t=356">5:56</a> Step 3: the failure from another address</li><li><a href="https://youtu.be/8MH8IKakHm0?t=440">7:20</a> Step 4: the reject rule and the fix that fails</li><li><a href="https://youtu.be/8MH8IKakHm0?t=569">9:29</a> Step 5: move the line above the reject</li><li><a href="https://youtu.be/8MH8IKakHm0?t=710">11:50</a> Step 6: check with pg_hba_file_rules</li><li><a href="https://youtu.be/8MH8IKakHm0?t=749">12:29</a> Break a rule on purpose and catch it</li><li><a href="https://youtu.be/8MH8IKakHm0?t=847">14:07</a> The rule, in one breath</li></ul>
 <h2>Sources</h2>
 <ul>
   <li><a href="https://www.postgresql.org/docs/current/auth-pg-hba-conf.html">PostgreSQL documentation: The pg_hba.conf File</a></li>
