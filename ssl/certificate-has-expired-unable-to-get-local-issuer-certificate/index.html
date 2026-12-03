@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Certificate has expired, then unable to get local issuer certificate: the chain is broken | Tier Three</title><meta name="description" content="Certificate has expired, curl error 60, unable to get local issuer certificate, unable to verify the first certificate. Renew the certificate and a different error appears. How to read both, and the fix that serves the full chain, tested in a lab with nginx, curl, OpenSSL and Node."><meta name="keywords" content="certificate has expired, curl 60 SSL certificate problem, unable to get local issuer certificate, unable to verify the first certificate, nginx full chain certificate, openssl s_client showcerts, NET::ERR_CERT_DATE_INVALID"><link rel="canonical" href="https://tier3-tech.github.io/ssl/certificate-has-expired-unable-to-get-local-issuer-certificate/"><meta property="og:type" content="article"><meta property="og:title" content="Certificate has expired, then unable to get local issuer certificate: the chain is broken | Tier Three"><meta property="og:description" content="Certificate has expired, curl error 60, unable to get local issuer certificate, unable to verify the first certificate. Renew the certificate and a different error appears. How to read both, and the fix that serves the full chain, tested in a lab with nginx, curl, OpenSSL and Node."><meta property="og:url" content="https://tier3-tech.github.io/ssl/certificate-has-expired-unable-to-get-local-issuer-certificate/"><meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Certificate has expired, then unable to get local issuer certificate: the chain is broken | Tier Three"><meta name="twitter:description" content="Certificate has expired, curl error 60, unable to get local issuer certificate, unable to verify the first certificate. Renew the certificate and a different error appears. How to read both, and the fix that serves the full chain, tested in a lab with nginx, curl, OpenSSL and Node."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Certificate has expired, then unable to get local issuer certificate: the chain is broken", "description": "Certificate has expired, curl error 60, unable to get local issuer certificate, unable to verify the first certificate. Renew the certificate and a different error appears. How to read both, and the fix that serves the full chain, tested in a lab with nginx, curl, OpenSSL and Node.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://tier3-tech.github.io/ssl/certificate-has-expired-unable-to-get-local-issuer-certificate/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}]</script><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#c9d1d9;font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}header.site{border-bottom:1px solid #21262d;padding:18px 0}.wrap{max-width:860px;margin:0 auto;padding:0 20px}.brand{color:#ffb220;font-weight:800;text-decoration:none;font-size:24px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px}.brand img.logo{height:60px;width: auto;border-radius:12px;display:block}main{padding:36px 0 60px}h1{font-size:30px;line-height:1.25;color:#f0f6fc;margin:10px 0 6px}h2{font-size:23px;color:#f0f6fc;margin:42px 0 12px;border-bottom:1px solid #21262d;padding-bottom:6px}h3{font-size:19px;color:#f0f6fc;margin:26px 0 8px}p{margin:14px 0}a{color:#58a6ff}.meta{color:#8b949e;font-size:14px;margin-bottom:28px}code{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:1px 6px;font:14px/1.5 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color:#e6edf3}pre{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 16px;overflow-x:auto}pre.session{overflow-x:visible;overflow-wrap:anywhere;white-space:pre-wrap}pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.note{background:#161b22;border-left:3px solid #d29922;border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0}.video{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px 20px;margin:24px 0}.video-placeholder{background:#090b0d;border:1px solid #30363d;border-radius:8px;color:#8b949e;display:grid;place-items:center;min-height:260px;margin-top:16px;text-align:center}img.stamp{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;margin:36px auto 8px}img.banner{display:block;width:100%;height:120px;object-fit:contain;object-position:center;margin:0 0 18px;border-radius:10px;background:#0b0d0e}@media(max-width:700px){img.banner{object-fit:cover}}footer.site{padding-top:0!important}footer.site{border-top:0!important}footer.site .wrap{padding-top:0}footer.site .wrap:before{content:"";display:block;border-top:1px solid #21262d;margin-bottom:20px}footer.site{border-top:1px solid #21262d;padding:24px 0 40px;color:#8b949e;font-size:14px}.posts{list-style:none;padding:0}.posts li{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 18px;margin:10px 0}.posts a{font-weight:600;text-decoration:none}.posts .d{color:#8b949e;font-size:14px;display:block;margin-top:4px}@media(max-width:600px){h1{font-size:26px}body{font-size:16px}}
+.btn { display: inline-block; background: #238636; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; margin-top: 8px; }
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}th{background:#161b22;color:#f0f6fc}.tbl{overflow-x:auto;margin:18px 0}
+</style></head>
+<body><header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header><main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/ssl/">SSL</a></nav><h1>"Certificate has expired." Renew it and a different error appears. The chain is broken in the middle.</h1><div class="meta">Tier Three · Live Lab · SSL</div><p><em>Two certificate errors that look unrelated, one trust check behind both, and the fix that serves the whole chain</em></p>
+<h2>What this is</h2>
+<p>You open an HTTPS site, or call it from a script, and the connection fails with a certificate error. You renew the certificate and a different error shows up. Each tool words the failure in its own way: the browser says <code>NET::ERR_CERT_DATE_INVALID</code>, curl says error 60, Node says <code>unable to verify the first certificate</code>.</p>
+<pre class="session"><code>curl: (60) SSL certificate problem: certificate has expired
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca</code></pre>
+<p>People search for these as "certificate has expired", "curl 60 SSL certificate problem", "unable to get local issuer certificate" and "unable to verify the first certificate". They look unrelated. They come from the same check.</p>
+<h2>How it happens</h2>
+<p>A server certificate is signed by an intermediate CA, and the intermediate is signed by a root. The client keeps a list of trusted roots. To accept the server it needs the whole path: server certificate, intermediate, root. Two things can break it. A certificate can be out of date. Or the server can fail to send a certificate the client does not have.</p>
+<p>The client already has the root, which is why the root is never sent. The intermediate is not in the client trust store, so the server must send it. Renewing a certificate fixes the date. It does not fix a missing intermediate. Both have to be right.</p>
+<h2>How to recognize it</h2>
+<div class="tbl"><table><thead><tr><th>Message</th><th>What happened</th><th>What to do</th></tr></thead><tbody><tr><td><code>certificate has expired</code> (OpenSSL verify error 10)</td><td>The server certificate is outside its validity dates. The root is trusted, so this is a time problem, not a trust problem.</td><td>Compare <code>notAfter</code> with the current date. Renew the certificate. Check the clock of the client too.</td></tr><tr><td><code>unable to get local issuer certificate</code> (curl) or <code>unable to verify the first certificate</code> (Node)</td><td>The client cannot connect the server certificate to a root it trusts, because the middle link was not sent.</td><td>Serve the full chain: server certificate first, then the intermediate. Not the root.</td></tr></tbody></table></div>
+<h2>Our test setup</h2>
+<p>A private lab certificate authority: a root, an intermediate named "Tier Three Lab Intermediate CA", and a server certificate for <code>app.lab.test</code>. nginx serves HTTPS on port 8443. The clients are curl, <code>openssl s_client</code> and Node. curl and Node were given the lab root, so the root is trusted in every test. Nothing here touches a real site.</p>
+<h2>Problem one: the certificate has expired</h2>
+<pre class="session"><code>dev$ curl -sS --cacert /lab/pki/ca.crt https://app.lab.test:8443/
+curl: (60) SSL certificate problem: certificate has expired
+
+dev$ openssl x509 -in /lab/pki/server-expired.crt -noout -dates; date -u
+notBefore=Nov 1 00:00:00 2026 GMT
+notAfter=Nov 30 00:00:00 2026 GMT
+
+verify error:num=10:certificate has expired</code></pre>
+<p>The root is trusted, so the problem is time: <code>notAfter</code> is earlier than the current date. OpenSSL prints the dates in GMT, so compare them with <code>date -u</code>. A wrong clock on the client gives the same browser error, so check the clock first.</p>
+<p><strong>The fix.</strong> Sign a new server certificate from the same request, valid for 90 days, point nginx at it and reload:</p>
+<pre class="session"><code>dev$ openssl x509 -req -in server.csr -CA intermediate.crt -CAkey intermediate.key -CAcreateserial -days 90 -extfile san.cnf -out server.crt
+Certificate request self-signature ok
+subject=CN=app.lab.test
+
+dev$ sudo ln -sfn /lab/pki/server.crt /lab/nginx/live.crt &amp;&amp; sudo nginx -t &amp;&amp; sudo nginx -s reload
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful</code></pre>
+<h2>Problem two: a different error after the renewal</h2>
+<pre class="session"><code>dev$ curl -sS --cacert /lab/pki/ca.crt https://app.lab.test:8443/
+curl: (60) SSL certificate problem: unable to get local issuer certificate</code></pre>
+<p>The date error is gone. A different part of the check now fails. Look at what the server really sends:</p>
+<pre class="session"><code>dev$ echo | openssl s_client -connect app.lab.test:8443 -servername app.lab.test -showcerts 2&gt;&amp;1 | grep -E 'Certificate chain| s:| i:'
+Certificate chain
+ 0 s:CN=app.lab.test
+   i:CN=Tier Three Lab Intermediate CA</code></pre>
+<p>One certificate only, its own. The issuer is the intermediate, and the server did not send it. The client has the root but cannot get the middle link. Node says the same thing in its own words:</p>
+<pre class="session"><code>dev$ node -e "https.get('https://app.lab.test:8443',{ca:fs.readFileSync('/lab/pki/ca.crt')},r=&gt;console.log(r.statusCode)).on('error',e=&gt;console.log(e.message))"
+unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca</code></pre>
+<p>Node never saw the intermediate that the server did not send. The message names <code>--use-system-ca</code>. We did not run that option.</p>
+<h2>The fix: serve the full chain</h2>
+<p>Build one file with the server certificate first and the intermediate after it. Do not add the root. Point nginx at it:</p>
+<pre class="session"><code>dev$ cat server.crt intermediate.crt &gt; fullchain.crt
+dev$ sudo ln -sfn /lab/pki/fullchain.crt /lab/nginx/live.crt &amp;&amp; sudo nginx -t &amp;&amp; sudo nginx -s reload
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+dev$ curl -sS --cacert /lab/pki/ca.crt https://app.lab.test:8443/
+ok
+dev$ node -e "https.get('https://app.lab.test:8443',{ca:fs.readFileSync('/lab/pki/ca.crt'),agent:false},r=&gt;console.log(r.statusCode)).on('error',e=&gt;console.log(e.message))"
+200</code></pre>
+<p>Curl prints the page and Node returns 200, with verification on. The same cause gave different wording in each tool, and one fix cleared both.</p>
+<p>The nginx configuration needs two lines: the certificate and the private key that belongs to it. Renewing replaces the certificate, not the key. The new certificate was signed from the same request as the old one, so it pairs with the same key. The key must never be shared, sent to the client or put in the chain file.</p>
+<pre class="session"><code>ssl_certificate /lab/nginx/live.crt;
+ssl_certificate_key /lab/pki/server.key;</code></pre>
+<p>Here <code>live.crt</code> is a symlink, and after the fix it points to <code>fullchain.crt</code>. These two lines come from the lab server configuration and were not shown in the video.</p>
+<h2>The wrong fix and the right fix</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Turn the check off</th><th>Serve the full chain</th></tr></thead><tbody><tr><td>Change</td><td>Ignore verification: <code>curl -k</code>, or <code>NODE_TLS_REJECT_UNAUTHORIZED=0</code> in Node</td><td>Server certificate first, then the intermediate, in one file. Point nginx at it.</td></tr><tr><td>Result</td><td>The error disappears on that client. The connection is no longer verified. (We did not run it.)</td><td>Curl prints the page, Node returns <code>200</code>, with verification on</td></tr><tr><td>Why</td><td>It hides the problem and removes the protection for every request from that client.</td><td>It gives every client the missing middle link</td></tr><tr><td>Where it applies</td><td>Only the machine where you set it</td><td>Every client of the server</td></tr></tbody></table></div>
+<h2>Fix procedure</h2>
+<p>The order that worked in our test. Replace the names with yours.</p>
+<pre class="session"><code># 1. Read the dates and compare with the clock
+openssl x509 -in server.crt -noout -dates; date -u
+
+# 2. See what the server really sends
+echo | openssl s_client -connect HOST:443 -servername HOST -showcerts 2&gt;&amp;1 | grep -E 'Certificate chain| s:| i:'
+
+# 3. Renew the certificate (certbot, your provider, or your company CA)
+
+# 4. Build the full chain: server certificate first, then the intermediate
+cat server.crt intermediate.crt &gt; fullchain.crt
+
+# 5. Point the server at it, test, reload
+sudo nginx -t &amp;&amp; sudo nginx -s reload
+
+# 6. Test with more than one client
+curl -sS https://HOST/</code></pre>
+<div class="tbl"><table><thead><tr><th>If you see</th><th>Do this</th></tr></thead><tbody><tr><td><code>certificate has expired</code></td><td>Compare <code>notAfter</code> with <code>date -u</code>, and check the client clock. Renew the certificate.</td></tr><tr><td><code>unable to get local issuer certificate</code> or <code>unable to verify the first certificate</code></td><td>Run <code>s_client -showcerts</code>. If you see only the server certificate, serve the full chain.</td></tr><tr><td>After any change</td><td>Run <code>nginx -t</code>, reload, and test with curl and with your application runtime.</td></tr></tbody></table></div>
+<h2>What we tested and what we did not</h2>
+<p>We ran this once, on one lab: a private CA with a root and one intermediate, nginx on port 8443, and curl, OpenSSL and Node as clients. Every command and output above is from that run. We did not test public CAs, certificates from certbot, other web servers, other clients such as browsers, Java or Python, the Node option <code>--use-system-ca</code>, or turning verification off. The browser error is a graphic, so the test uses command line tools that show the same facts as text.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://curl.se/docs/sslcerts.html">curl: SSL CA Certificates</a></li><li><a href="https://nginx.org/en/docs/http/configuring_https_servers.html">nginx: Configuring HTTPS servers (certificate chains)</a></li><li><a href="https://nodejs.org/api/cli.html">Node.js: Command-line API (including --use-system-ca)</a></li><li><a href="https://docs.openssl.org/master/man1/openssl-s_client/">OpenSSL: openssl-s_client</a></li></ul>
+<p class="tags"><span>#ssl</span> <span>#certificate has expired</span> <span>#unable to get local issuer certificate</span> <span>#nginx</span> <span>#curl</span></p><img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main><footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer></body></html>
