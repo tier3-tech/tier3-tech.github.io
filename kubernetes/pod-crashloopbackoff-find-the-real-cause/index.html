@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kubernetes pod CrashLoopBackOff: how to find the real cause | Tier Three</title><meta name="description" content="Kubernetes pod in CrashLoopBackOff? It is a status, not the error. Three commands (kubectl get -w, describe, logs --previous) find the cause in three real cases: an app that exits, OOMKilled exit code 137, and a failed liveness probe."><meta name="keywords" content="kubernetes pod crashloopbackoff, crashloopbackoff how to fix, kubectl logs --previous, OOMKilled exit code 137, liveness probe failed restarting container, kubectl describe pod"><link rel="canonical" href="https://tier3-tech.github.io/kubernetes/pod-crashloopbackoff-find-the-real-cause/"><meta property="og:type" content="article"><meta property="og:title" content="Kubernetes pod CrashLoopBackOff: how to find the real cause | Tier Three"><meta property="og:description" content="Kubernetes pod in CrashLoopBackOff? It is a status, not the error. Three commands (kubectl get -w, describe, logs --previous) find the cause in three real cases: an app that exits, OOMKilled exit code 137, and a failed liveness probe."><meta property="og:url" content="https://tier3-tech.github.io/kubernetes/pod-crashloopbackoff-find-the-real-cause/"><meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kubernetes pod CrashLoopBackOff: how to find the real cause | Tier Three"><meta name="twitter:description" content="Kubernetes pod in CrashLoopBackOff? It is a status, not the error. Three commands (kubectl get -w, describe, logs --previous) find the cause in three real cases: an app that exits, OOMKilled exit code 137, and a failed liveness probe."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Kubernetes pod CrashLoopBackOff: how to find the real cause", "description": "Kubernetes pod in CrashLoopBackOff? It is a status, not the error. Three commands (kubectl get -w, describe, logs --previous) find the cause in three real cases: an app that exits, OOMKilled exit code 137, and a failed liveness probe.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "mainEntityOfPage": "https://tier3-tech.github.io/kubernetes/pod-crashloopbackoff-find-the-real-cause/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}]</script><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#c9d1d9;font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}header.site{border-bottom:1px solid #21262d;padding:18px 0}.wrap{max-width:860px;margin:0 auto;padding:0 20px}.brand{color:#ffb220;font-weight:800;text-decoration:none;font-size:24px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px}.brand img.logo{height:60px;width: auto;border-radius:12px;display:block}main{padding:36px 0 60px}h1{font-size:30px;line-height:1.25;color:#f0f6fc;margin:10px 0 6px}h2{font-size:23px;color:#f0f6fc;margin:42px 0 12px;border-bottom:1px solid #21262d;padding-bottom:6px}h3{font-size:19px;color:#f0f6fc;margin:26px 0 8px}p{margin:14px 0}a{color:#58a6ff}.meta{color:#8b949e;font-size:14px;margin-bottom:28px}code{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:1px 6px;font:14px/1.5 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color:#e6edf3}pre{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 16px;overflow-x:auto}pre.session{overflow-x:visible;overflow-wrap:anywhere;white-space:pre-wrap}pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.note{background:#161b22;border-left:3px solid #d29922;border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0}.video{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px 20px;margin:24px 0}.video-placeholder{background:#090b0d;border:1px solid #30363d;border-radius:8px;color:#8b949e;display:grid;place-items:center;min-height:260px;margin-top:16px;text-align:center}img.stamp{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;margin:36px auto 8px}img.banner{display:block;width:100%;height:120px;object-fit:contain;object-position:center;margin:0 0 18px;border-radius:10px;background:#0b0d0e}@media(max-width:700px){img.banner{object-fit:cover}}footer.site{padding-top:0!important}footer.site{border-top:0!important}footer.site .wrap{padding-top:0}footer.site .wrap:before{content:"";display:block;border-top:1px solid #21262d;margin-bottom:20px}footer.site{border-top:1px solid #21262d;padding:24px 0 40px;color:#8b949e;font-size:14px}.posts{list-style:none;padding:0}.posts li{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 18px;margin:10px 0}.posts a{font-weight:600;text-decoration:none}.posts .d{color:#8b949e;font-size:14px;display:block;margin-top:4px}@media(max-width:600px){h1{font-size:26px}body{font-size:16px}}
+.btn { display: inline-block; background: #238636; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; margin-top: 8px; }
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}th{background:#161b22;color:#f0f6fc}.tbl{overflow-x:auto;margin:18px 0}
+</style></head>
+<body><header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header><main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/kubernetes/">Kubernetes</a></nav><h1>CrashLoopBackOff is not the error. It is a status. The cause is in describe and the logs.</h1><div class="meta">Tier Three · Live Lab · Kubernetes</div><p><em>What the status means, how a pod ends up in it, and how to find and fix the three causes we see most</em></p>
+<h2>What CrashLoopBackOff is</h2>
+<p>You list your pods and one of them says <code>CrashLoopBackOff</code>:</p>
+<pre class="session"><code>NAME         READY   STATUS             RESTARTS      AGE
+demo-probe   0/1     CrashLoopBackOff   3 (24s ago)   64s</code></pre>
+<p>It reads like an error message. It is not. <code>CrashLoopBackOff</code> is a status. It says the container keeps failing, and Kubernetes waits longer between each restart. It does not say why the container fails. The cause is somewhere else, and where to look depends on the cause.</p>
+<p>People search for it as "kubernetes pod CrashLoopBackOff", "kubectl logs --previous", "OOMKilled exit code 137" and "liveness probe failed restarting container". This guide answers all of them with one method: read what the pod tells you, then fix that.</p>
+<h2>How a pod gets there</h2>
+<p>The Kubernetes pod lifecycle documentation describes it. When a container exits, the kubelet restarts it, and it waits between restarts. The wait grows: 10 seconds, 20 seconds, 40 seconds and so on, up to a cap of 300 seconds (5 minutes). After a container has run for 10 minutes without problems, the wait resets.</p>
+<p>So the status tells you a loop is happening and the waiting time is growing. The documentation lists the usual reasons: application errors, configuration errors, memory limits and failing health checks. It points to <code>kubectl logs</code> and <code>kubectl describe pod</code> as the places to look.</p>
+<p>Between restarts the status can read something else. In our test, a pod that exited with an error showed <code>Error</code> between its first retries, the memory pod showed <code>OOMKilled</code> before <code>CrashLoopBackOff</code>, and the health check pod reached <code>CrashLoopBackOff</code> after a few restarts. Do not wait for a particular word. Read the pod.</p>
+<h2>The method: three commands</h2>
+<pre class="session"><code># 1. Watch the restarts
+kubectl get pod POD -w
+
+# 2. Read the last state and the events at the bottom
+kubectl describe pod POD
+
+# 3. Read the previous run's logs
+kubectl logs POD --previous</code></pre>
+<p>Replace <code>POD</code> with the pod name. <code>describe</code> shows how the last run ended, with a reason and an exit code, and the events show what the cluster did about it. <code>logs --previous</code> shows what the app said before the last crash, because the current container has just restarted and has nothing yet.</p>
+<h2>The three recurring causes</h2>
+<div class="tbl"><table><thead><tr><th>Cause</th><th>Where it shows</th><th>What to do</th></tr></thead><tbody><tr><td>The app exits with an error</td><td><code>describe</code>: Last State Terminated, Reason Error, Exit Code 1. <code>logs --previous</code>: the app's own message</td><td>Read the message and fix what it names</td></tr><tr><td>The pod is killed for using more memory than its limit</td><td><code>describe</code>: Reason OOMKilled, Exit Code 137, and the memory limit. The logs may not be readable.</td><td>Raise the memory limit, or make the program use less</td></tr><tr><td>The health check is wrong</td><td><code>describe</code> events: <code>Liveness probe failed: HTTP probe failed with statuscode: 404</code>, then the container is restarted</td><td>Fix the probe path or port. The server was fine.</td></tr></tbody></table></div>
+<h2>Cause one: the app exits with an error</h2>
+<p>The container starts, hits a problem, prints a message and exits. Kubernetes restarts it, and it exits again. Watch the restarts climb, then read the last state:</p>
+<pre class="session"><code>dev$ kubectl get pod demo-exit -w
+NAME        READY   STATUS    RESTARTS   AGE
+demo-exit   1/1     Running   0          3s
+demo-exit   0/1     Error     0          32s
+demo-exit   1/1     Running   1 (2s ago)   33s
+demo-exit   0/1     Error     1 (32s ago)   63s
+dev$ kubectl describe pod demo-exit | grep -A8 'State:'
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1</code></pre>
+<p><code>Exit Code: 1</code> means the app ended by itself with an error. The describe output also has a current <code>State</code> block, which flips between runs. The last state is the one to read. Now the previous logs:</p>
+<pre class="session"><code>dev$ kubectl logs demo-exit --previous
+app starting
+ERROR: missing DATABASE_URL</code></pre>
+<p><strong>The fix.</strong> The app is missing a setting. Give it the setting, then create the pod again:</p>
+<pre class="session"><code>dev$ kubectl delete pod demo-exit &amp;&amp; kubectl apply -f demo-exit-fixed.yaml &amp;&amp; sleep 5 &amp;&amp; kubectl get pod demo-exit
+pod "demo-exit" deleted from default namespace
+pod/demo-exit created
+NAME        READY   STATUS    RESTARTS   AGE
+demo-exit   1/1     Running   0          5s</code></pre>
+<p>Running, with zero restarts. In a real cluster, a database address belongs in a Secret object, not in the pod file. We did not run that part.</p>
+<h2>Cause two: the pod runs out of memory</h2>
+<p>The pod has a memory limit, and the program uses more. The system kills it, and Kubernetes restarts it. This one fails fast, within about a second:</p>
+<pre class="session"><code>dev$ kubectl get pod demo-oom -w
+demo-oom   1/1     Running             0          1s
+demo-oom   0/1     OOMKilled           0          1s
+demo-oom   0/1     CrashLoopBackOff    1 (11s ago)   13s</code></pre>
+<p>Read the last state to confirm:</p>
+<pre class="session"><code>dev$ kubectl describe pod demo-oom | grep -A8 'Last State'
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+    Limits:
+      memory:  100Mi</code></pre>
+<p><code>OOMKilled</code> with exit code 137 and a limit of 100Mi. The kill came from the system, not from the app, so the app never got to say anything. The previous logs could not be read:</p>
+<pre class="session"><code>dev$ kubectl logs demo-oom --previous
+unable to retrieve container logs for containerd://...</code></pre>
+<p>That is why <code>describe</code> matters. For an out-of-memory kill, the answer is in the reason and the limit, not in the logs.</p>
+<p><strong>The fix.</strong> Raise the memory limit, or make the program use less. We named both fixes in the video and did not run them.</p>
+<h2>Cause three: the health check is wrong</h2>
+<p>The server is fine, but a liveness probe checks a page that does not exist. The probe fails, Kubernetes kills the container and restarts it, again and again. The events at the bottom of <code>describe</code> show it:</p>
+<pre class="session"><code>dev$ kubectl describe pod demo-probe | tail -12
+  Warning  Unhealthy  10s (x8 over 45s)  kubelet  Liveness probe failed: HTTP probe failed with statuscode: 404
+  Normal   Killing    10s (x4 over 40s)  kubelet  Container web failed liveness probe, will be restarted
+  Warning  BackOff    9s (x2 over 10s)   kubelet  Back-off restarting failed container web in pod demo-probe_default(...)</code></pre>
+<p>The probe got a 404 and the container was restarted. The server itself was running the whole time. The pod showed <code>1/1 Running</code> between restarts, and later the status you started with:</p>
+<pre class="session"><code>dev$ kubectl get pod demo-probe
+NAME         READY   STATUS             RESTARTS      AGE
+demo-probe   0/1     CrashLoopBackOff   3 (24s ago)   64s</code></pre>
+<p><strong>The fix.</strong> Correct the probe path and port so they match a page the server really serves. Some lines of the events output are shortened above.</p>
+<h2>The wrong fix and the right fix</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Treat the status as the error</th><th>Read the cause, then fix that</th></tr></thead><tbody><tr><td>Change</td><td>Search for the status, delete the pod and wait, or restart it again</td><td>Run <code>describe</code>, read last state and events, read <code>logs --previous</code></td></tr><tr><td>Result</td><td>The pod comes back and loops again, because the cause is unchanged</td><td>Each cause has its own fix. In our test the app ran after it got its setting: <code>1/1 Running</code>, 0 restarts.</td></tr><tr><td>Why</td><td>The status does not say why the container fails</td><td>Exit code, reason and events name the cause</td></tr></tbody></table></div>
+<h2>Quick reference</h2>
+<div class="tbl"><table><thead><tr><th>If you see</th><th>Do this</th></tr></thead><tbody><tr><td>Last State Terminated, Exit Code 1, and a message in the previous logs</td><td>Read the message and fix what it names, for example a missing setting.</td></tr><tr><td>Reason OOMKilled, Exit Code 137</td><td>Raise the memory limit, or make the program use less.</td></tr><tr><td>Events say <code>Liveness probe failed</code></td><td>Check the probe path and port. Fix the probe.</td></tr></tbody></table></div>
+<h2>What we tested and what we did not</h2>
+<p>We ran each of the three causes once in a small test cluster, with small pods made for the test, and every command and output above is from that run. The memory and health check fixes were named, not run. The restart delays from the documentation (10 seconds, 20 seconds, 40 seconds, capped at 300 seconds) were not measured. We did not test startup probes, image pull errors, missing config or secrets in a real cluster, clusters with more than one node, or other Kubernetes versions.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes docs: Pod lifecycle, container restarts and back-off</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes docs: Liveness, readiness and startup probes</a></li></ul>
+<p class="tags"><span>#kubernetes</span> <span>#crashloopbackoff</span> <span>#kubectl</span> <span>#OOMKilled</span> <span>#liveness probe</span></p><img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main><footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer></body></html>
