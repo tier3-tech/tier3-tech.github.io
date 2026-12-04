@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it | Tier Three</title>
-<meta name="description" content='FATAL: no pg_hba.conf entry for host (SQLSTATE 28000) is PostgreSQL refusing a connection because no line in pg_hba.conf matches it. What the error means, why the obvious fix can fail, and the full step-by-step fix, run and verified in a real live lab.'>
+<title>FATAL: no pg_hba.conf entry for host (Postgres fix) | Tier Three</title>
+<meta name="description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live.">
 <meta name="keywords" content="no pg_hba.conf entry for host, FATAL no pg_hba.conf entry, SQLSTATE 28000, pg_hba.conf, postgres connection refused, psql connection failed, postgres authentication failed, pg_hba.conf rejects connection, host-based authentication, pg_hba_file_rules, postgresql docker connection">
-<meta property="og:title" content='Postgres "no pg_hba.conf entry for host": what it means and how to fix it'>
-<meta property="og:description" content="The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab.">
+<meta property="og:title" content="FATAL: no pg_hba.conf entry for host (Postgres fix) | Tier Three">
+<meta property="og:description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live.">
 <link rel="canonical" href="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:url" content="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Postgres no pg_hba.conf entry for host: what it means and how to fix it | Tier Three"><meta name="twitter:description" content="The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Postgres no pg_hba.conf entry for host: what it means and how to fix it","description":"The FATAL pg_hba.conf error explained and fixed step by step, with real commands and real outputs from a live lab.","datePublished":"2026-11-29","dateModified":"2026-11-29","mainEntityOfPage":"https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/","image":"https://tier3-tech.github.io/t3-banner.png","author":{"@type":"Organization","name":"Tier Three"},"publisher":{"@type":"Organization","name":"Tier Three"}},{"@context":"https://schema.org","@type":"VideoObject","name":"Postgres: no pg_hba.conf entry for host | Live Lab, Real Server","description":"A live PostgreSQL lab explaining and fixing the FATAL no pg_hba.conf entry for host error, including the first-match rule and tested fix.","thumbnailUrl":"https://i.ytimg.com/vi/8MH8IKakHm0/hqdefault.jpg","uploadDate":"2026-11-29T00:00:00+02:00","duration":"PT14M50S","embedUrl":"https://www.youtube-nocookie.com/embed/8MH8IKakHm0","contentUrl":"https://youtu.be/8MH8IKakHm0"}]</script>
+<meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FATAL: no pg_hba.conf entry for host (Postgres fix) | Tier Three"><meta name="twitter:description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "FATAL: no pg_hba.conf entry for host (Postgres fix)", "description": "psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Postgres: no pg_hba.conf entry for host | Live Lab, Real Server", "description": "A live PostgreSQL lab explaining and fixing the FATAL no pg_hba.conf entry for host error, including the first-match rule and tested fix.", "thumbnailUrl": "https://i.ytimg.com/vi/8MH8IKakHm0/hqdefault.jpg", "uploadDate": "2026-11-29T00:00:00+02:00", "duration": "PT14M50S", "embedUrl": "https://www.youtube-nocookie.com/embed/8MH8IKakHm0", "contentUrl": "https://youtu.be/8MH8IKakHm0"}]</script>
 <link rel="icon" type="image/png" href="/t3-logo.png">
 <link rel="apple-touch-icon" href="/t3-logo.png">
 <style>
@@ -46,6 +46,7 @@
   footer.site { border-top: 1px solid #21262d; padding: 24px 0 40px; color: #8b949e; font-size: 14px; }
   .tags { color: #8b949e; font-size: 14px; line-height: 2; }
   .tags span { background: #161b22; border: 1px solid #21262d; border-radius: 20px; padding: 2px 12px; margin-right: 6px; white-space: nowrap; display: inline-block; margin-bottom: 6px; }
+h1{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -53,7 +54,7 @@
 <main><div class="wrap">
 <nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/postgres/">PostgreSQL</a></nav>
 
-<h1>Postgres "no pg_hba.conf entry for host" (FATAL, SQLSTATE 28000): what it means and how to fix it</h1>
+<h1>Postgres FATAL: no pg_hba.conf entry for host (SQLSTATE 28000)</h1>
 <div class="meta">Tier Three · Live Lab · PostgreSQL 16</div>
 
 <p>If your terminal shows this:</p>
@@ -289,6 +290,7 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
   <li><a href="https://www.postgresql.org/docs/current/view-pg-settings.html">PostgreSQL documentation: pg_settings</a></li>
 </ul>
 
+<h2>Related guides</h2><ul><li><a href="/redis/redis-misconf-myth/">Redis: MISCONF Redis is configured to save RDB snapshots</a></li><li><a href="/kill/kill-9-sure-way-to-stop-a-process/">kill -9: is it the sure way to stop a process?</a></li><li><a href="/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/">nginx 502 Bad Gateway: connect() failed (111: Connection refused)</a></li></ul>
 <p class="tags"><span>#PostgreSQL</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
 </p>
 

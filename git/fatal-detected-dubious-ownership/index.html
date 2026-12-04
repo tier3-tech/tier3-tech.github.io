@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three</title>
-<meta name="description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<title>fatal: detected dubious ownership in repository - fix | Tier Three</title>
+<meta name="description" content="Git says fatal: detected dubious ownership in repository at &#x27;/srv/app&#x27;. Why it blocks the repo, why broad safe.directory is risky, and three tested fixes.">
 <meta name="keywords" content="fatal: detected dubious ownership in repository, git dubious ownership, safe.directory, CVE-2022-24765, git error CI runner, git docker bind mount ownership">
 <link rel="canonical" href="https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three">
-<meta property="og:description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<meta property="og:title" content="fatal: detected dubious ownership in repository - fix | Tier Three">
+<meta property="og:description" content="Git says fatal: detected dubious ownership in repository at &#x27;/srv/app&#x27;. Why it blocks the repo, why broad safe.directory is risky, and three tested fixes.">
 <meta property="og:url" content="https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/">
 <meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Git: fatal: detected dubious ownership in repository, and how to fix it | Tier Three">
-<meta name="twitter:description" content="Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.">
+<meta name="twitter:title" content="fatal: detected dubious ownership in repository - fix | Tier Three">
+<meta name="twitter:description" content="Git says fatal: detected dubious ownership in repository at &#x27;/srv/app&#x27;. Why it blocks the repo, why broad safe.directory is risky, and three tested fixes.">
 <meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","keywords":"fatal: detected dubious ownership in repository, git dubious ownership, safe.directory, CVE-2022-24765, git error CI runner, git docker bind mount ownership","headline":"Git: fatal: detected dubious ownership in repository, and how to fix it","description":"Git says detected dubious ownership in repository. Learn why Git blocks it, which common fix is too broad, and three tested ways to fix it in a real lab.","datePublished":"2026-11-30","dateModified":"2026-11-30","mainEntityOfPage":"https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/","image":"https://tier3-tech.github.io/t3-banner.png","author":{"@type":"Organization","name":"Tier Three"},"publisher":{"@type":"Organization","name":"Tier Three"}},{"@context":"https://schema.org","@type":"VideoObject","name":"Git: fatal: detected dubious ownership in repository | Live Lab","description":"A real Git 2.56.0 lab reproducing the dubious ownership error and testing safe fixes.","thumbnailUrl":"https://i.ytimg.com/vi/aM0Mof9ZYo4/hqdefault.jpg","uploadDate":"2026-11-30T00:00:00+02:00","duration":"PT9M2S","embedUrl":"https://www.youtube-nocookie.com/embed/aM0Mof9ZYo4","contentUrl":"https://youtu.be/aM0Mof9ZYo4"}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "keywords": "fatal: detected dubious ownership in repository, git dubious ownership, safe.directory, CVE-2022-24765, git error CI runner, git docker bind mount ownership", "headline": "fatal: detected dubious ownership in repository - fix", "description": "Git says fatal: detected dubious ownership in repository at '/srv/app'. Why it blocks the repo, why broad safe.directory is risky, and three tested fixes.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "mainEntityOfPage": "https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Git: fatal: detected dubious ownership in repository | Live Lab", "description": "A real Git 2.56.0 lab reproducing the dubious ownership error and testing safe fixes.", "thumbnailUrl": "https://i.ytimg.com/vi/aM0Mof9ZYo4/hqdefault.jpg", "uploadDate": "2026-11-30T00:00:00+02:00", "duration": "PT9M2S", "embedUrl": "https://www.youtube-nocookie.com/embed/aM0Mof9ZYo4", "contentUrl": "https://youtu.be/aM0Mof9ZYo4"}]</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -53,10 +53,11 @@ footer.site { border-top:1px solid #21262d; padding:24px 0 40px; color:#8b949e; 
 .tags { color:#8b949e; font-size:14px; line-height:2; }
 .tags span { background:#161b22; border:1px solid #21262d; border-radius:20px; padding:2px 12px; margin-right:6px; white-space:nowrap; display:inline-block; margin-bottom:6px; }
 @media(max-width:600px) { h1{font-size:26px} body{font-size:16px} }
+h1{overflow-wrap:anywhere}
 </style></head><body>
 <header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header>
 <main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/git/">Git</a></nav>
-<h1>Git: fatal: detected dubious ownership in repository, and how to fix it</h1>
+<h1>fatal: detected dubious ownership in repository at '/srv/app'</h1>
 <div class="meta">Tier Three · Live Lab · Git 2.56.0</div>
 <p>If Git stops with a “dubious ownership” fatal error when you run a command in a repository, it is checking who owns the working tree and its Git metadata. The protection prevents Git from trusting repository configuration owned by another user. This often appears on shared servers, CI runners, WSL, network shares, and Docker bind mounts.</p>
 <p>This walkthrough explains why Git reports the error and tests the fixes, with real commands and outputs from a lab we built and ran. The <a href="https://youtu.be/aM0Mof9ZYo4">companion video</a> shows the same fix recorded from one real session in the lab, in the order it happened, with the clock visible on screen.</p>
@@ -166,6 +167,7 @@ nothing to commit, working tree clean
 </div>
 <h2>Video chapters</h2><ul><li><a href="https://youtu.be/aM0Mof9ZYo4?t=0">0:00</a> Lab setup</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=115">1:55</a> Reproduce the error</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=178">2:58</a> safe.directory '*'</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=267">4:27</a> One scoped path</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=328">5:28</a> Changing the ownership</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=405">6:45</a> sudo and SUDO_UID</li><li><a href="https://youtu.be/aM0Mof9ZYo4?t=440">7:20</a> Docker</li></ul>
 <h2>Sources</h2><ul><li><a href="https://github.blog/open-source/git/git-security-vulnerability-announced/">GitHub: Git security vulnerability announced</a></li><li><a href="https://github.com/git/git/blob/v2.35.2/Documentation/RelNotes/2.35.2.txt">Git 2.35.2 release notes</a></li><li><a href="https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory">Git configuration: safe.directory</a></li></ul>
+<h2>Related guides</h2><ul><li><a href="/chmod/can-a-read-only-file-be-deleted/">chmod 444 and rm: can you delete a read-only file?</a></li><li><a href="/ssh/unprotected-private-key-file-permissions-too-open/">ssh: WARNING: UNPROTECTED PRIVATE KEY FILE!</a></li><li><a href="/rm/is-a-deleted-file-really-gone-forever/">rm: is a deleted file really gone forever?</a></li></ul>
 <p class="tags"><span>#Git</span> <span>#dubious ownership</span> <span>#fatal detected dubious ownership</span> <span>#safe.directory</span> <span>#CVE-2022-24765</span> <span>#Git error</span> <span>#CI runner</span> <span>#Docker bind mount</span> <span>#WSL</span></p>
 <img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main>
 <footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer>
