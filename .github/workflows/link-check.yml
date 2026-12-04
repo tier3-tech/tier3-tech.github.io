@@ -1,0 +1,34 @@
+name: Weekly link check
+
+# Every Monday, request every internal and external link in all pages.
+# The run fails (red) if any link does not end in HTTP 200, and opens an issue with the list.
+# Links that answer 403 or 429 (sites that refuse automated requests) are listed as warnings only.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        id: check
+        shell: bash
+        run: |
+          python3 .github/scripts/linkcheck.py | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          REPORT_FILE: ${{ runner.temp }}/link-report.txt
+      - name: Open an issue when links are broken
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Broken links found $(date -u +%F)" \
+            --body-file "$RUNNER_TEMP/link-report.txt" || echo "could not open an issue (issues may be disabled)"
