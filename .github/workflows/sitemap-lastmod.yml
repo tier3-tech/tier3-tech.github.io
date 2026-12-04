@@ -1,13 +1,14 @@
 name: Sitemap lastmod
 
-# After every push to main, set <lastmod> for each URL in sitemap.xml from the
-# real last commit date of that page's file, and commit the result.
-# A push that changes only sitemap.xml does not run this again.
+# After every successful Pages deploy of main (so after every push), set <lastmod>
+# for each URL in sitemap.xml from the real last commit date of that page's file,
+# and commit the result if anything changed. A second run finds no change and stops.
+# It runs on the Pages deploy because that fires for every push, whoever made it.
 on:
-  push:
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
     branches: [main]
-    paths-ignore:
-      - sitemap.xml
   workflow_dispatch:
 
 permissions:
@@ -19,10 +20,12 @@ concurrency:
 
 jobs:
   lastmod:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - name: Update lastmod
         run: python3 .github/scripts/sitemap_lastmod.py
