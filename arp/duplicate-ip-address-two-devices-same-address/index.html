@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duplicate IP address: two devices share one address, arping shows both | Tier Three</title><meta name="description" content="A connection works, drops and works again: two devices share one IP address. arping shows both owners, and arping -D checks an address before you assign it."><meta name="keywords" content="ip address conflict, duplicate ip address, arping -D duplicate address detection, two devices same ip, intermittent connection drops lan, ip neigh show"><link rel="canonical" href="https://tier3-tech.github.io/arp/duplicate-ip-address-two-devices-same-address/"><meta property="og:type" content="article"><meta property="og:title" content="Duplicate IP address: two devices share one address, arping shows both | Tier Three"><meta property="og:description" content="A connection works, drops and works again: two devices share one IP address. arping shows both owners, and arping -D checks an address before you assign it."><meta property="og:url" content="https://tier3-tech.github.io/arp/duplicate-ip-address-two-devices-same-address/"><meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Duplicate IP address: two devices share one address, arping shows both | Tier Three"><meta name="twitter:description" content="A connection works, drops and works again: two devices share one IP address. arping shows both owners, and arping -D checks an address before you assign it."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Duplicate IP address: two devices share one address, arping shows both", "description": "A connection works, drops and works again: two devices share one IP address. arping shows both owners, and arping -D checks an address before you assign it.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://tier3-tech.github.io/arp/duplicate-ip-address-two-devices-same-address/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}]</script><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#c9d1d9;font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}header.site{border-bottom:1px solid #21262d;padding:18px 0}.wrap{max-width:860px;margin:0 auto;padding:0 20px}.brand{color:#ffb220;font-weight:800;text-decoration:none;font-size:24px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px}.brand img.logo{height:60px;width: auto;border-radius:12px;display:block}main{padding:36px 0 60px}h1{font-size:30px;line-height:1.25;color:#f0f6fc;margin:10px 0 6px}h2{font-size:23px;color:#f0f6fc;margin:42px 0 12px;border-bottom:1px solid #21262d;padding-bottom:6px}h3{font-size:19px;color:#f0f6fc;margin:26px 0 8px}p{margin:14px 0}a{color:#58a6ff}.meta{color:#8b949e;font-size:14px;margin-bottom:28px}code{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:1px 6px;font:14px/1.5 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color:#e6edf3}pre{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 16px;overflow-x:auto}pre.session{overflow-x:visible;overflow-wrap:anywhere;white-space:pre-wrap}pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.note{background:#161b22;border-left:3px solid #d29922;border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0}.video{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px 20px;margin:24px 0}.video-placeholder{background:#090b0d;border:1px solid #30363d;border-radius:8px;color:#8b949e;display:grid;place-items:center;min-height:260px;margin-top:16px;text-align:center}img.stamp{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;margin:36px auto 8px}img.banner{display:block;width:100%;height:120px;object-fit:contain;object-position:center;margin:0 0 18px;border-radius:10px;background:#0b0d0e}@media(max-width:700px){img.banner{object-fit:cover}}footer.site{padding-top:0!important}footer.site{border-top:0!important}footer.site .wrap{padding-top:0}footer.site .wrap:before{content:"";display:block;border-top:1px solid #21262d;margin-bottom:20px}footer.site{border-top:1px solid #21262d;padding:24px 0 40px;color:#8b949e;font-size:14px}.posts{list-style:none;padding:0}.posts li{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 18px;margin:10px 0}.posts a{font-weight:600;text-decoration:none}.posts .d{color:#8b949e;font-size:14px;display:block;margin-top:4px}@media(max-width:600px){h1{font-size:26px}body{font-size:16px}}
+.btn { display: inline-block; background: #238636; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; margin-top: 8px; }
+h1{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}th{background:#161b22;color:#f0f6fc}.tbl{overflow-x:auto;margin:18px 0}
+</style></head>
+<body><header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header><main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/arp/">ARP</a></nav><h1>One IP address. Two owners. Arping shows both.</h1><div class="meta">Tier Three · Live Lab · ARP</div><p><em>Why a connection works, drops and works again, how to prove two devices share an address, and how to check before you assign one</em></p>
+<h2>What this is</h2>
+<p>A device works, then drops, then works again. One cause is two devices with the same IP address. When the network asks who has the address, each of them answers, and the other machines keep whichever answer they got last.</p>
+<p>People search for it as "ip address conflict", "duplicate ip address", "arping -D duplicate address detection", "two devices same ip" and "intermittent connection drops lan". The system does not stop you from giving two machines the same address, so the first sign is usually a symptom that comes and goes.</p>
+<h2>How it happens</h2>
+<p>A client finds the owner of an address with ARP: it asks the whole segment who has the address, and the owner replies with its hardware address, its MAC. If two machines hold the address, both reply. The client keeps one MAC in its neighbor table, and the entry can change when another answer arrives. Traffic goes to whichever device answered last, so the connection works, then drops.</p>
+<p>The <code>arping</code> manual page describes <code>-D</code> as duplicate address detection mode: it returns 0 if no replies are received.</p>
+<h2>How to recognize it</h2>
+<div class="tbl"><table><thead><tr><th>Sign</th><th>What shows it</th><th>What it means</th></tr></thead><tbody><tr><td>Two hardware addresses answer</td><td><code>arping</code> on the address prints replies from two different <code>[MAC]</code> values</td><td>One IP address, two owners. This is the proof.</td></tr><tr><td>The symptom comes and goes</td><td>The client keeps one MAC in its neighbor table, and it can change</td><td>Traffic goes to whichever device answered last</td></tr><tr><td>Ping alone may look fine</td><td>In our test, <code>ping -c 6</code> got 6 of 6 replies with 0% loss</td><td>Do not rely on ping to find a duplicate address</td></tr></tbody></table></div>
+<h2>Our test setup</h2>
+<p>Three machines, built as network namespaces on one host bridge: <code>a</code> and <code>b</code>, both holding <code>10.9.0.50/24</code>, and <code>client</code> (<code>10.9.0.11</code>, interface <code>c0</code>). The system accepted the same address on both without a warning. The hardware addresses are random on each run, so yours will differ.</p>
+<h2>Problem one: ping looks fine</h2>
+<p>From the client, ping the shared address:</p>
+<pre class="session"><code>dev$ sudo ip netns exec client ping -c 6 -W 1 10.9.0.50
+6 packets transmitted, 6 received, 0% packet loss</code></pre>
+<p>All six replies came back. The client's table still pointed at one machine, so one device kept answering. Some answers may come back and some may not, because traffic can go to either machine. Loss, delay or the other machine answering depends on when that table refreshes. We did not reproduce a refresh in our test. The lesson is that a clean ping does not rule out a duplicate address.</p>
+<h2>Problem two: finding the second owner</h2>
+<p>Ask who has the address with <code>arping</code>:</p>
+<pre class="session"><code>dev$ sudo ip netns exec client arping -c 4 -I c0 10.9.0.50
+ARPING 10.9.0.50 from 10.9.0.11 c0
+Unicast reply from 10.9.0.50 [DE:23:83:5F:D5:CA]  0.545ms
+Unicast reply from 10.9.0.50 [02:2F:B3:CE:EB:FD]  0.556ms
+Sent 4 probes (1 broadcast(s))
+Received 5 response(s)</code></pre>
+<p>Two different hardware addresses answered for one IP address: <code>DE:23:83:5F:D5:CA</code> and <code>02:2F:B3:CE:EB:FD</code>. That is the proof. The remaining replies came from <code>02:2F:B3:CE:EB:FD</code>, because only the first probe is a broadcast. Both owners answer once, and later probes go straight to the first one that answered. That is why the two MACs show in the first replies.</p>
+<p>Now read what the client kept:</p>
+<pre class="session"><code>dev$ sudo ip netns exec client ip neigh show 10.9.0.50
+10.9.0.50 dev c0 lladdr 02:2f:b3:ce:eb:fd REACHABLE</code></pre>
+<p>One MAC only. The client keeps only one of the two, and it can change. That is why the symptom comes and goes. We did not capture the change itself.</p>
+<h2>The fix: renumber one device</h2>
+<p>Decide which device keeps the address, and give the other one a different address. In real life, give it a reserved address in the DHCP server. In our test we moved machine <code>b</code> to <code>10.9.0.51</code>:</p>
+<pre class="session"><code>dev$ sudo ip netns exec b ip addr del 10.9.0.50/24 dev b0 &amp;&amp; sudo ip netns exec b ip addr add 10.9.0.51/24 dev b0
+dev$ sudo ip netns exec client arping -c 4 -I c0 10.9.0.50
+ARPING 10.9.0.50 from 10.9.0.11 c0
+Unicast reply from 10.9.0.50 [02:2F:B3:CE:EB:FD]  0.539ms
+Unicast reply from 10.9.0.50 [02:2F:B3:CE:EB:FD]  0.539ms
+Unicast reply from 10.9.0.50 [02:2F:B3:CE:EB:FD]  0.531ms
+Unicast reply from 10.9.0.50 [02:2F:B3:CE:EB:FD]  0.542ms
+Received 4 response(s)</code></pre>
+<p>Four replies, all from one hardware address. The duplicate is gone.</p>
+<h2>A habit: check before you assign</h2>
+<p>Before you give any machine a fixed address, ask the network first. <code>arping -D</code> checks for duplicates, and exit code 0 means nobody answered:</p>
+<pre class="session"><code>dev$ sudo ip netns exec b arping -D -c 2 -I b0 10.9.0.52; echo exit=$?
+ARPING 10.9.0.52 from 0.0.0.0 b0
+Sent 2 probes (2 broadcast(s))
+Received 0 response(s)
+exit=0</code></pre>
+<p>Nobody answered for <code>10.9.0.52</code>, so the address looked free. We also checked a taken address in a trial, not in the recording: one reply and exit code 1.</p>
+<h2>The wrong fix and the right fix</h2>
+<div class="tbl"><table><thead><tr><th></th><th>Restart the device and hope</th><th>Prove it with arping, then change one device</th></tr></thead><tbody><tr><td>Change</td><td>Reboot the router or the laptop, or clear the table</td><td>Run <code>arping</code> on the address, see two MACs, give one device another address</td></tr><tr><td>Result</td><td>The symptom can go away for a while and come back, because both devices still hold the address</td><td>In our test one hardware address answered after the change</td></tr><tr><td>Why</td><td>It does not remove the second owner</td><td>It ends the duplicate. In real life, decide which device keeps the address and give the other a reserved address in the DHCP server.</td></tr></tbody></table></div>
+<h2>Fix procedure</h2>
+<p>The order used in our test. Replace the names with yours.</p>
+<pre class="session"><code># 1. Ask who has the address
+arping -c 4 -I IFACE ADDRESS
+
+# 2. Two different MACs answering means a duplicate. Change one device, for example:
+ip addr del ADDRESS/24 dev IFACE &amp;&amp; ip addr add FREE_ADDRESS/24 dev IFACE
+
+# 3. Check again
+arping -c 4 -I IFACE ADDRESS
+
+# 4. Before you assign a fixed address to any machine
+arping -D -c 2 -I IFACE CANDIDATE_ADDRESS; echo exit=$?</code></pre>
+<div class="tbl"><table><thead><tr><th>If you see</th><th>Do this</th></tr></thead><tbody><tr><td>Two MACs answer for one address</td><td>It is a duplicate. Keep the address on one device and renumber the other.</td></tr><tr><td><code>arping -D</code> ends with exit 0</td><td>Nobody answered. The address looks free to use.</td></tr></tbody></table></div>
+<h2>What we tested and what we did not</h2>
+<p>We ran this once: two namespaces with the same address and one client, on one bridge. Every command and output above is from that run. We did not test real switches, DHCP servers, Wi-Fi, other operating systems, IPv6 duplicate address detection, or the effect on real traffic. The random drops did not appear in our ping: all six replies came back, and we did not test the table refreshing. The test turns off <code>net.bridge.bridge-nf-call-iptables</code> so bridged IPv4 is not dropped by the host firewall. That is test plumbing.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://man7.org/linux/man-pages/man8/arping.8.html">arping(8): -D duplicate address detection mode and its return value</a></li></ul>
+<h2>Related guides</h2><ul><li><a href="/arp/arp-spoofing-two-ip-addresses-one-mac/">ARP spoofing: two IP addresses share one MAC</a></li><li><a href="/postgres/no-pg-hba-conf-entry-for-host/">Postgres: no pg_hba.conf entry for host</a></li><li><a href="/git/fatal-detected-dubious-ownership/">Git: fatal: detected dubious ownership in repository</a></li></ul>
+<p class="tags"><span>#duplicate ip</span> <span>#arp</span> <span>#arping</span> <span>#ip address conflict</span> <span>#neighbor table</span></p><img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main><footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer></body></html>

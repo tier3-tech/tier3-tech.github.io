@@ -69,7 +69,7 @@
 </section>
 <section class="topic" id="docker">
 <h2><a href="/docker/">Docker</a></h2>
-<ul class="posts"><li><a href="/docker/docker-group-root/">We ran the top Docker permission denied answer. The user could read root-only files.</a><span class="d">Why the docker group fixes the error, and what else it allows.</span></li><li><a href="/docker/docker-conflict-container-name-already-in-use/">Docker: Conflict. The container name is already in use by container</a><span class="d">What the conflict means, why docker ps can look empty, and four ways out: remove, restart, --rm, or rename.</span></li></ul>
+<ul class="posts"><li><a href="/docker/docker-group-root/">We ran the top Docker permission denied answer. The user could read root-only files.</a><span class="d">Why the docker group fixes the error, and what else it allows.</span></li><li><a href="/docker/docker-conflict-container-name-already-in-use/">Docker: Conflict. The container name is already in use by container</a><span class="d">What the conflict means, why docker ps can look empty, and four ways out: remove, restart, --rm, or rename.</span></li><li><a href="/docker/cannot-connect-to-the-docker-daemon-unix-var-run-docker-sock/">Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?</a><span class="d">One error, three causes: the daemon is down, the client points at the wrong socket, or daemon.json is broken. Read the path in the error.</span></li></ul>
 </section>
 <section class="topic" id="nginx">
 <h2><a href="/nginx/">nginx</a></h2>
@@ -110,6 +110,14 @@
 <section class="topic" id="shared-libraries">
 <h2><a href="/shared-libraries/">Shared libraries</a></h2>
 <ul class="posts"><li><a href="/shared-libraries/error-while-loading-shared-libraries-cannot-open-shared-object-file/">error while loading shared libraries: libgreet.so.1: cannot open shared object file</a><span class="d">The library file is there, but the loader does not look in that folder. Find it with ldd and fix it two ways.</span></li></ul>
+</section>
+<section class="topic" id="routing">
+<h2><a href="/routing/">Routing</a></h2>
+<ul class="posts"><li><a href="/routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter/">Requests arrive, no replies leave: asymmetric routing and rp_filter</a><span class="d">Requests arrive, no replies leave, and the kernel drops the packet on purpose. The counter, the route check, and two fixes.</span></li></ul>
+</section>
+<section class="topic" id="arp">
+<h2><a href="/arp/">ARP</a></h2>
+<ul class="posts"><li><a href="/arp/arp-spoofing-two-ip-addresses-one-mac/">ARP spoofing: the gateway MAC changed, two addresses share one MAC</a><span class="d">The gateway MAC changed and two addresses share one. Read the neighbor table, prove the poisoning, and pin the real entry.</span></li><li><a href="/arp/duplicate-ip-address-two-devices-same-address/">Duplicate IP address: two devices share one address, arping shows both</a><span class="d">Works, drops, works again: two devices hold one IP address. Prove it with arping, and check before you assign.</span></li></ul>
 </section>
 <!-- NEW-TOPIC-HERE -->
 
