@@ -36,6 +36,7 @@ subject=CN=app.lab.test
 dev$ sudo ln -sfn /lab/pki/server.crt /lab/nginx/live.crt &amp;&amp; sudo nginx -t &amp;&amp; sudo nginx -s reload
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful</code></pre>
+<p>Certificate request self-signature ok just means OpenSSL checked the signing request's own signature, proof the requester holds the private key. The certificate it issues is not self-signed; its issuer is the intermediate CA.</p>
 <h2>Problem two: a different error after the renewal</h2>
 <pre class="session"><code>dev$ curl -sS --cacert /lab/pki/ca.crt https://app.lab.test:8443/
 curl: (60) SSL certificate problem: unable to get local issuer certificate</code></pre>
