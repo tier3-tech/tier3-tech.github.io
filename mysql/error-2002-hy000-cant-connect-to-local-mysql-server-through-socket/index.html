@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2) | Tier Three</title><meta name="description" content="ERROR 2002 (HY000): Can&#x27;t connect to local MySQL server through socket &#x27;/var/run/mysqld/mysqld.sock&#x27; (2). The server is not running, or the socket path differs."><meta name="keywords" content="mysql error 2002 hy000, can&#x27;t connect to local mysql server through socket, mysqld.sock not found, mysql localhost vs 127.0.0.1, mysql socket path, service mysql start"><link rel="canonical" href="https://tier3-tech.github.io/mysql/error-2002-hy000-cant-connect-to-local-mysql-server-through-socket/"><meta property="og:type" content="article"><meta property="og:title" content="ERROR 2002 (HY000): Can&#x27;t connect to local MySQL server through socket &#x27;/var/run/mysqld/mysqld.sock&#x27; (2) | Tier Three"><meta property="og:description" content="ERROR 2002 (HY000): Can&#x27;t connect to local MySQL server through socket &#x27;/var/run/mysqld/mysqld.sock&#x27; (2). The server is not running, or the socket path differs."><meta property="og:url" content="https://tier3-tech.github.io/mysql/error-2002-hy000-cant-connect-to-local-mysql-server-through-socket/"><meta property="og:image" content="https://tier3-tech.github.io/t3-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ERROR 2002 (HY000): Can&#x27;t connect to local MySQL server through socket &#x27;/var/run/mysqld/mysqld.sock&#x27; (2) | Tier Three"><meta name="twitter:description" content="ERROR 2002 (HY000): Can&#x27;t connect to local MySQL server through socket &#x27;/var/run/mysqld/mysqld.sock&#x27; (2). The server is not running, or the socket path differs."><meta name="twitter:image" content="https://tier3-tech.github.io/t3-banner.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><link rel="icon" type="image/png" href="/t3-logo.png"><link rel="apple-touch-icon" href="/t3-logo.png"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)", "description": "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2). The server is not running, or the socket path differs.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://tier3-tech.github.io/mysql/error-2002-hy000-cant-connect-to-local-mysql-server-through-socket/", "image": "https://tier3-tech.github.io/t3-banner.png", "author": {"@type": "Organization", "name": "Tier Three"}, "publisher": {"@type": "Organization", "name": "Tier Three"}}]</script><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#c9d1d9;font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}header.site{border-bottom:1px solid #21262d;padding:18px 0}.wrap{max-width:860px;margin:0 auto;padding:0 20px}.brand{color:#ffb220;font-weight:800;text-decoration:none;font-size:24px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px}.brand img.logo{height:60px;width: auto;border-radius:12px;display:block}main{padding:36px 0 60px}h1{font-size:30px;line-height:1.25;color:#f0f6fc;margin:10px 0 6px}h2{font-size:23px;color:#f0f6fc;margin:42px 0 12px;border-bottom:1px solid #21262d;padding-bottom:6px}h3{font-size:19px;color:#f0f6fc;margin:26px 0 8px}p{margin:14px 0}a{color:#58a6ff}.meta{color:#8b949e;font-size:14px;margin-bottom:28px}code{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:1px 6px;font:14px/1.5 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color:#e6edf3}pre{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 16px;overflow-x:auto}pre.session{overflow-x:visible;overflow-wrap:anywhere;white-space:pre-wrap}pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.note{background:#161b22;border-left:3px solid #d29922;border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0}.video{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:18px 20px;margin:24px 0}.video-placeholder{background:#090b0d;border:1px solid #30363d;border-radius:8px;color:#8b949e;display:grid;place-items:center;min-height:260px;margin-top:16px;text-align:center}img.stamp{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;margin:36px auto 8px}img.banner{display:block;width:100%;height:120px;object-fit:contain;object-position:center;margin:0 0 18px;border-radius:10px;background:#0b0d0e}@media(max-width:700px){img.banner{object-fit:cover}}footer.site{padding-top:0!important}footer.site{border-top:0!important}footer.site .wrap{padding-top:0}footer.site .wrap:before{content:"";display:block;border-top:1px solid #21262d;margin-bottom:20px}footer.site{border-top:1px solid #21262d;padding:24px 0 40px;color:#8b949e;font-size:14px}.posts{list-style:none;padding:0}.posts li{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:14px 18px;margin:10px 0}.posts a{font-weight:600;text-decoration:none}.posts .d{color:#8b949e;font-size:14px;display:block;margin-top:4px}@media(max-width:600px){h1{font-size:26px}body{font-size:16px}}
+.btn { display: inline-block; background: #238636; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; margin-top: 8px; }
+h1{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #21262d;padding:8px 10px;text-align:left;vertical-align:top}th{background:#161b22;color:#f0f6fc}.tbl{overflow-x:auto;margin:18px 0}
+</style></head>
+<body><header class="site"><div class="wrap"><a class="brand" href="/" aria-label="Tier Three home"><img class="logo" src="/t3-header.png" alt="Tier Three logo">Tier Three</a></div></header><main><div class="wrap"><nav aria-label="Breadcrumb" class="meta" style="margin-bottom:8px"><a href="/">All topics</a> / <a href="/mysql/">MySQL</a></nav><h1>ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)</h1><div class="meta">Tier Three · Live Lab · MySQL</div><p><em>How to read the error line, find which part is broken, and fix the two causes we reproduced</em></p><p><em>MySQL is not there to talk to, and the message says which way the client tried.</em></p>
+<h2>What this is</h2>
+<p>A client command stops immediately with one line:</p>
+<pre class="session"><code>dev$ sudo mysql -u root
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)</code></pre>
+<p>The line carries three facts. The path is the socket the client tried to open. The wording says this is a connection problem, not a password problem. The number in brackets is the system error that goes with it. People search for this as "mysql error 2002 hy000", "can't connect to local mysql server through socket", "mysqld.sock not found" and "mysql localhost vs 127.0.0.1".</p>
+<h2>How it happens</h2>
+<p>A MySQL client reaches the server one of two ways: through a Unix socket file, which is a path on disk, or over TCP to a host and port. When no host is given, or the host is the word <code>localhost</code>, the client uses the socket. The MySQL manual describes this in "Connecting to the MySQL Server Using Command Options".</p>
+<p>The socket file is created by the server when it starts and removed when it stops. So if the client cannot open it, one of two things is true: the server is not running, or the client and the server disagree about the path.</p>
+<h2>How to recognize it</h2>
+<div class="tbl"><table><thead><tr><th>What the message shows</th><th>What it means</th><th>What to do</th></tr></thead><tbody><tr><td>A socket path and <code>(2)</code></td><td>The client could not open that file. <code>2</code> is <code>ENOENT</code>, no such file or directory.</td><td>Check the server is running, then compare the client's path with the server's.</td></tr><tr><td>A socket path, and the server is running</td><td>The two sides are using different paths.</td><td>Ask the server for its path, then fix the client's options or the <code>my.cnf</code> it reads.</td></tr><tr><td>A user name and "Access denied" instead</td><td>That is a different problem: the client reached the server and was refused.</td><td>Not covered here.</td></tr></tbody></table></div>
+<h2>Our test setup</h2>
+<p>Ubuntu 24.04.5 with MySQL 8.0.46 from the distribution package. The server was stopped before recording, so the socket did not exist: that is the opening state of the video. The machine has no systemd, so the server is started with <code>sudo service mysql start</code>; on a normal server that is <code>systemctl start mysql</code>. Client commands run with <code>sudo</code> because Ubuntu's root account authenticates through the socket. Nothing else in the configuration was changed.</p>
+<h2>Problem one: the server is not running</h2>
+<pre class="session"><code>dev$ sudo mysql -u root
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+dev$ grep -w ENOENT /usr/include/asm-generic/errno-base.h
+#define	ENOENT		 2	/* No such file or directory */
+dev$ sudo ls -l /var/run/mysqld/
+total 0
+dev$ pgrep -a mysqld</code></pre>
+<p>The folder exists and holds nothing. <code>pgrep</code> prints no line, so no <code>mysqld</code> process is running. Nothing created the socket, which is exactly what the message says.</p>
+<h2>Fix one: start the server</h2>
+<pre class="session"><code>dev$ sudo service mysql start
+ * Starting MySQL database server mysqld       [ OK ]
+dev$ sudo ls -l /var/run/mysqld/
+srwxrwxrwx 1 mysql mysql 0 Dec  3 19:53 mysqld.sock
+-rw------- 1 mysql mysql 5 Dec  3 19:53 mysqld.sock.lock
+srwxrwxrwx 1 mysql mysql 0 Dec  3 19:53 mysqlx.sock
+-rw------- 1 mysql mysql 5 Dec  3 19:53 mysqlx.sock.lock</code></pre>
+<p>Read the first letter of the permissions: <code>s</code>. That is a socket file, not a regular file. The server creates it on start and removes it on stop, so its absence and its presence are both meaningful.</p>
+<p>The client connects again, and the server answers with its version. While we were there we created one ordinary user for the network test further down:</p>
+<pre class="session"><code>dev$ sudo mysql -e "SELECT VERSION(); CREATE USER 'lab'@'%' IDENTIFIED BY 'labpass';"
++-------------------------+
+| VERSION()               |
++-------------------------+
+| 8.0.46-0ubuntu0.24.04.5 |
++-------------------------+</code></pre>
+<h2>Problem two: the client is pointed at a different socket</h2>
+<pre class="session"><code>dev$ sudo mysql --socket=/tmp/mysql.sock -u root -e "SELECT 1;"
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)</code></pre>
+<p>Same error, different path inside it. The server is running now, so the socket exists somewhere; it just is not at the path this client was told to use. The path in the message is the client's path, never the server's.</p>
+<h2>Fix two: ask the server where its socket is</h2>
+<pre class="session"><code>dev$ sudo mysql -u root -e "SHOW VARIABLES LIKE 'socket';"
++---------------+-----------------------------+
+| Variable_name | Value                       |
++---------------+-----------------------------+
+| socket        | /var/run/mysqld/mysqld.sock |
++---------------+-----------------------------+</code></pre>
+<p>Compare that with the path in your error. When the two differ, the fix is on the client side: the options it was given, or the <code>my.cnf</code> it reads. The manual's page on <code>mysql</code> client options lists <code>--socket</code>.</p>
+<h2>The network route, which proves the point</h2>
+<pre class="session"><code>dev$ MYSQL_PWD=labpass mysql -h 127.0.0.1 -P 3306 -u lab -e "SELECT 1;"
++---+
+| 1 |
++---+
+| 1 |
++---+
+dev$ ss -lx | grep mysqld
+u_str LISTEN 0 151 /var/run/mysqld/mysqld.sock 105467 * 0
+u_str LISTEN 0 70  /var/run/mysqld/mysqlx.sock 105465 * 0</code></pre>
+<p><code>127.0.0.1</code> is an address, so the client goes over TCP and never touches the socket. The ordinary user we created gets in, which shows the server was fine all along. The word <code>localhost</code> does not do that: with <code>localhost</code>, or with no host at all, the client uses the socket. (The <code>ss</code> columns are trimmed here; the video shows the full lines.)</p>
+<h2>What we tested and what we did not</h2>
+<p>We ran this once, on one machine: MySQL 8.0.46 on Ubuntu 24.04.5, with the server stopped, started by hand, and a client pointed at a wrong path on purpose. Every command and output above is from that run.</p>
+<p>We did not test <code>my.cnf</code> precedence and included files, other distributions or versions, a real systemd machine, socket directory permissions, AppArmor, remote servers, or Docker images. The <code>systemctl</code> line is named in the video and not run, because the lab machine has no system manager.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://dev.mysql.com/doc/refman/8.0/en/connecting.html">Connecting to the MySQL Server Using Command Options</a></li><li><a href="https://dev.mysql.com/doc/refman/8.0/en/mysql-command-options.html">mysql client options</a></li><li><a href="https://dev.mysql.com/doc/refman/8.0/en/server-options.html">Server command options</a></li></ul>
+<h2>Related guides</h2><ul><li><a href="/postgres/no-pg-hba-conf-entry-for-host/">Postgres: no pg_hba.conf entry for host</a></li><li><a href="/redis/redis-misconf-myth/">Redis: MISCONF Redis is configured to save RDB snapshots</a></li><li><a href="/docker/cannot-connect-to-the-docker-daemon-unix-var-run-docker-sock/">Docker: Cannot connect to the Docker daemon</a></li></ul>
+<p class="tags"><span>#mysql</span> <span>#error 2002</span> <span>#hy000</span> <span>#mysqld.sock</span> <span>#socket</span></p><img class="stamp" src="/t3-stamp.png" alt="Tier Three: TICKET CLOSED" loading="lazy"></div></main><footer class="site"><div class="wrap"><img class="banner" src="/t3-bar.png" alt="Tier Three"><p>Tier Three · Real labs, real servers, real outputs. · <a href="https://www.youtube.com/@TierThreeTech">YouTube</a> · <a href="https://github.com/tier3-tech">GitHub</a></p></div></footer></body></html>
