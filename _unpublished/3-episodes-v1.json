@@ -1,0 +1,295 @@
+[
+ {
+  "ep": 3,
+  "at": "2026-12-07T09:00:00Z",
+  "page": "kubernetes/pod-crashloopbackoff-find-the-real-cause",
+  "topic": "kubernetes",
+  "topic_name": "Kubernetes",
+  "before": "<section class=\"topic\" id=\"ssl\">",
+  "card_title": "Kubernetes pod CrashLoopBackOff: how to find the real cause",
+  "card_desc": "Three pods that crash for three different reasons, and the three commands that show the cause.",
+  "video": {
+   "id": "lO80Voifugc",
+   "title": "Kubernetes pod CrashLoopBackOff: how to find the real cause (3 cases)",
+   "duration": "PT6M37S",
+   "vdesc": "CrashLoopBackOff is a status, not the error. describe and logs --previous show whether the app exited, ran out of memory, or failed a health check.",
+   "chapters": [
+    [
+     "0:00",
+     "CrashLoopBackOff is not the error"
+    ],
+    [
+     "0:45",
+     "Cause one: the app that exits"
+    ],
+    [
+     "1:35",
+     "The watch: restarts climbing"
+    ],
+    [
+     "2:02",
+     "Describe the pod"
+    ],
+    [
+     "2:21",
+     "The previous run's logs"
+    ],
+    [
+     "2:39",
+     "The fix: give the app its setting"
+    ],
+    [
+     "3:15",
+     "Cause two: out of memory"
+    ],
+    [
+     "4:21",
+     "When the logs say nothing"
+    ],
+    [
+     "4:36",
+     "Cause three: the wrong health check"
+    ],
+    [
+     "5:56",
+     "Now it says the words: CrashLoopBackOff"
+    ],
+    [
+     "6:06",
+     "Recap"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 4,
+  "at": "2026-12-07T13:00:00Z",
+  "page": "routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter",
+  "topic": "routing",
+  "topic_name": "Routing",
+  "before": "<!-- NEW-TOPIC-HERE -->",
+  "card_title": "Requests arrive, no replies leave: asymmetric routing and rp_filter",
+  "card_desc": "Requests arrive, no replies leave, and the kernel drops the packet on purpose. The counter, the route check, and two fixes.",
+  "video": {
+   "id": "OInYbuUyCik",
+   "title": "Ping works one way, replies never arrive: asymmetric routing and rp_filter | Live Lab",
+   "duration": "PT4M43S",
+   "vdesc": "Ping leaves and never comes back while both machines look healthy. Strict rp_filter drops the reply because the reverse route points at the other cable. The drop counter proves it; loose mode or symmetric routes fix it.",
+   "chapters": [
+    [
+     "0:00",
+     "Ping fails, nothing looks broken"
+    ],
+    [
+     "0:46",
+     "The lab: two machines, two cables"
+    ],
+    [
+     "1:08",
+     "The asymmetry"
+    ],
+    [
+     "1:23",
+     "Strict rp_filter: ping over cable A loses every packet"
+    ],
+    [
+     "1:47",
+     "Watch the requests arrive"
+    ],
+    [
+     "2:11",
+     "The drop counter"
+    ],
+    [
+     "2:28",
+     "Why: ask the route back"
+    ],
+    [
+     "2:47",
+     "The fix: loose mode"
+    ],
+    [
+     "3:24",
+     "The fix: symmetric routes"
+    ],
+    [
+     "3:48",
+     "Ping again, strict mode on"
+    ],
+    [
+     "4:12",
+     "Recap"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 5,
+  "at": "2026-12-08T09:00:00Z",
+  "page": "arp/arp-spoofing-two-ip-addresses-one-mac",
+  "topic": "arp",
+  "topic_name": "ARP",
+  "before": "<!-- NEW-TOPIC-HERE -->",
+  "card_title": "ARP spoofing: the gateway MAC changed, two addresses share one MAC",
+  "card_desc": "The gateway MAC changed and two addresses share one. Read the neighbor table, prove the poisoning, and pin the real entry.",
+  "video": {
+   "id": "DKiXdPiM8mw",
+   "title": "ARP spoofing explained: the gateway MAC changes, how to see it and fix it | Live Lab",
+   "duration": "PT3M39S",
+   "vdesc": "The gateway MAC changes and two IP addresses point at one MAC. The neighbor table shows the poisoning as it happens; a permanent ARP entry on the client makes the attack bounce off.",
+   "chapters": [
+    [
+     "0:00",
+     "When traffic goes where it should not"
+    ],
+    [
+     "0:48",
+     "The lab: client, gateway, and x"
+    ],
+    [
+     "1:00",
+     "The neighbor table before"
+    ],
+    [
+     "1:11",
+     "The attack: unsolicited ARP"
+    ],
+    [
+     "1:35",
+     "The table after"
+    ],
+    [
+     "1:50",
+     "The telltale sign: two IPs, one MAC"
+    ],
+    [
+     "2:22",
+     "The fix on one machine: a permanent entry"
+    ],
+    [
+     "2:38",
+     "The attack bounces off"
+    ],
+    [
+     "3:08",
+     "Recap"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 6,
+  "at": "2026-12-08T13:00:00Z",
+  "page": "arp/duplicate-ip-address-two-devices-same-address",
+  "topic": "arp",
+  "topic_name": "ARP",
+  "before": "<!-- NEW-TOPIC-HERE -->",
+  "card_title": "Duplicate IP address: two devices share one address, arping shows both",
+  "card_desc": "Works, drops, works again: two devices hold one IP address. Prove it with arping, and check before you assign.",
+  "video": {
+   "id": "XZhjPjc8xyE",
+   "title": "IP address conflict: how to find the duplicate device with arping | Live Lab",
+   "duration": "PT3M17S",
+   "vdesc": "Works, drops, works again: two machines hold one address. arping shows both answers to one IP, and the fix is to renumber one device.",
+   "chapters": [
+    [
+     "0:00",
+     "Works, drops, works again"
+    ],
+    [
+     "0:45",
+     "Two machines, one address"
+    ],
+    [
+     "0:56",
+     "Ping the address"
+    ],
+    [
+     "1:23",
+     "The proof: arping"
+    ],
+    [
+     "1:47",
+     "The table keeps only one: the fix is to renumber one device"
+    ],
+    [
+     "2:17",
+     "Check again"
+    ],
+    [
+     "2:29",
+     "A habit: check before you assign"
+    ],
+    [
+     "2:49",
+     "Recap"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 7,
+  "at": "2026-12-09T09:00:00Z",
+  "page": "docker/cannot-connect-to-the-docker-daemon-unix-var-run-docker-sock",
+  "topic": "docker",
+  "topic_name": "Docker",
+  "before": null,
+  "card_title": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?",
+  "card_desc": "One error, three causes: the daemon is down, the client points at the wrong socket, or daemon.json is broken. Read the path in the error.",
+  "video": {
+   "id": "C9XA0WzCB4g",
+   "title": "Cannot connect to the Docker daemon: three causes and fixes | Live Lab",
+   "duration": "PT3M56S",
+   "vdesc": "One error, three causes: the daemon is down, the client points at the wrong socket, or daemon.json is broken. The path in the error tells you which side to check first.",
+   "chapters": [
+    [
+     "0:00",
+     "Three causes of one error"
+    ],
+    [
+     "0:44",
+     "Client and daemon"
+    ],
+    [
+     "0:56",
+     "Two checks"
+    ],
+    [
+     "1:14",
+     "Cause one: start the daemon"
+    ],
+    [
+     "1:40",
+     "Cause two: the wrong socket"
+    ],
+    [
+     "2:07",
+     "Unset and it works"
+    ],
+    [
+     "2:34",
+     "Cause three: broken config"
+    ],
+    [
+     "3:01",
+     "Remove, restart, verify"
+    ],
+    [
+     "3:17",
+     "Recap"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 8,
+  "at": "2026-12-09T13:00:00Z",
+  "page": "mysql/error-2002-hy000-cant-connect-to-local-mysql-server-through-socket",
+  "topic": "mysql",
+  "topic_name": "MySQL",
+  "before": "<!-- NEW-TOPIC-HERE -->",
+  "card_title": "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)",
+  "card_desc": "One error line, two causes: the server is not running, or the client uses another socket path. Read the path, then fix the right side.",
+  "video": null
+ }
+]
