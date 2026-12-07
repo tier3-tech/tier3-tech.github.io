@@ -1,0 +1,330 @@
+name: Publish the episode pages on their slots
+
+# Each episode page is staged in _unpublished/ (a folder GitHub Pages does not
+# serve) and goes live at the same moment as its video. This workflow runs the
+# script below every five minutes of every day. The cron only decides how often
+# the script looks; each episode's own slot in _unpublished/episodes-vN.json is
+# what decides whether a page may be published. The script makes the repository
+# match the rule in both directions:
+#   - a page whose slot has not come is taken back out of the live tree,
+#   - a page whose slot has passed is published with its video block,
+#     chapter list and VideoObject written into it.
+# A page whose video data is still missing is never published, and the job
+# fails so the missing data is visible.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-episode-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bring the pages in line with their slots
+        id: pub
+        run: |
+          set +e
+          cat > /tmp/publish_due.py <<'PYEOF'
+          """Keep the six episode pages in step with their slots.
+
+          Run on a schedule, this script makes the repository match this rule: an episode
+          page is reachable only from its slot on, and never before it, and a page always
+          carries its video block. It is idempotent, so running it twice changes nothing.
+
+          For each episode, by whether its slot has passed and whether its page is live:
+            live, slot not reached  -> take the page (and its topic page, if that was its
+                                       only post) back to _unpublished/, and drop its home
+                                       card and sitemap URLs
+            slot reached            -> put the page live, write its video block, chapter
+                                       list and VideoObject into it, add its topic page,
+                                       home card and sitemap URLs
+          A page whose video data is still missing is never published: the script reports
+          it as blocked and exits non-zero.
+          """
+          import datetime, json, os, re, subprocess, sys, time
+
+          BASE = "https://tier3-tech.github.io"
+          NEW_TOPIC_MARK = "<!-- NEW-TOPIC-HERE -->"
+          STAGE = "_unpublished"
+          WAIT_MAX = 300          # if a slot is this close, wait for it before publishing
+
+          def _load_episodes():
+              """Read the episode manifest from _unpublished/episodes-vN.json (highest N)."""
+              try:
+                  names = sorted(os.listdir(STAGE))
+              except OSError:
+                  names = []
+              best = None
+              for name in names:
+                  m = re.search(r"episodes-v(\d+)\.json$", name)
+                  if m and (best is None or int(m.group(1)) > best[0]):
+                      best = (int(m.group(1)), os.path.join(STAGE, name))
+              if best is None:
+                  raise SystemExit("no episode data: expected %s/episodes-vN.json" % STAGE)
+              print("episode data:", best[1], "version", best[0])
+              with open(best[1]) as f:
+                  eps = json.load(f)
+              if not isinstance(eps, list) or not eps:
+                  raise SystemExit("episode data is not a non-empty list: " + best[1])
+              return eps
+
+
+          EPISODES = _load_episodes()
+
+          VIDEO_BLOCK = '''<div class="video">
+            <h3 style="margin-top:0">Watch it happen live</h3>
+            <p style="margin-bottom:0">The companion video runs this exact lab, recorded from one real session, in the order it happened with the clock visible on screen: <strong>{title}</strong>. Narration uses a synthetic voice. Commands and outputs shown are from the lab run.</p>
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/{id}" title="{title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p><a class="btn" href="https://youtu.be/{id}">Watch the video on YouTube</a></p>
+          </div>
+
+          <h2>Video chapters</h2><ul>{chapters}</ul>
+
+          '''
+
+          VIDEO_OBJECT = """<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "@NAME@", "description": "@VDESC@", "thumbnailUrl": "https://i.ytimg.com/vi/@ID@/hqdefault.jpg", "uploadDate": "@UPLOAD@", "duration": "@DURATION@", "embedUrl": "https://www.youtube-nocookie.com/embed/@ID@", "contentUrl": "https://youtu.be/@ID@"}</script>"""
+
+          ANCHOR = "<h2>What we tested and what we did not</h2>"
+
+
+          def read(p):
+              with open(p, encoding="utf-8") as f:
+                  return f.read()
+
+
+          def write(p, s):
+              with open(p, "w", encoding="utf-8") as f:
+                  f.write(s)
+
+
+          def git(*a):
+              subprocess.run(["git"] + list(a), check=True)
+
+
+          def mv(src, dst):
+              os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
+              git("mv", src, dst)
+
+
+          def slot(e):
+              return datetime.datetime.fromisoformat(e["at"].replace("Z", "+00:00"))
+
+
+          def live_page(e):
+              return os.path.join(e["page"], "index.html")
+
+
+          def staged_page(e):
+              return os.path.join(STAGE, e["page"], "index.html")
+
+
+          def chapters_html(vid, chapters):
+              out = []
+              for t, label in chapters:
+                  secs = 0
+                  for part in t.split(":"):
+                      secs = secs * 60 + int(part)
+                  out.append('<li><a href="https://youtu.be/%s?t=%d">%s</a> %s</li>' % (vid, secs, t, label))
+              return "".join(out)
+
+
+          def inject_video(path, v, upload):
+              s = read(path)
+              if 'class="video"' in s:
+                  return False
+              if s.count(ANCHOR) != 1:
+                  raise SystemExit("no single anchor to insert the video block at in " + path)
+              block = VIDEO_BLOCK.format(title=v["title"], id=v["id"],
+                                         chapters=chapters_html(v["id"], v["chapters"]))
+              s = s.replace(ANCHOR, block + ANCHOR, 1)
+              vo = (VIDEO_OBJECT.replace("@NAME@", v["title"] + " | Live Lab")
+                    .replace("@VDESC@", v["vdesc"]).replace("@ID@", v["id"])
+                    .replace("@UPLOAD@", upload).replace("@DURATION@", v["duration"]))
+              m = re.search(r'<script type="application/ld\+json">.*?</script>', s, re.S)
+              if not m:
+                  raise SystemExit("no JSON-LD block to add the VideoObject after in " + path)
+              s = s[:m.end()] + "\n" + vo + s[m.end():]
+              write(path, s)
+              return True
+
+
+          def card_li(e, with_link):
+              link = ' <a href="https://youtu.be/%s">Watch the video</a>' % e["video"]["id"] if with_link else ""
+              return '<li><a href="/%s/">%s</a><span class="d">%s%s</span></li>' % (
+                  e["page"], e["card_title"], e["card_desc"], link)
+
+
+          def published(topic):
+              return [e for e in sorted(EPISODES, key=lambda x: x["ep"])
+                      if e["topic"] == topic and os.path.exists(live_page(e))]
+
+
+          def set_posts(path, cards):
+              s = read(path)
+              i = s.find('<ul class="posts">')
+              if i < 0:
+                  raise SystemExit("no posts list in " + path)
+              j = s.find("</ul>", i)
+              write(path, s[:i] + '<ul class="posts">' + "".join(cards) + s[j:])
+
+
+          def drop_home_section(topic):
+              s = read("index.html")
+              m = re.search(r'<section class="topic" id="%s">.*?</section>\n?' % re.escape(topic), s, re.S)
+              if not m:
+                  return False
+              write("index.html", s[:m.start()] + s[m.end():])
+              return True
+
+
+          def sync_topic(e):
+              """Make the topic page, the home card and the sitemap entry match what is live."""
+              topic, eps = e["topic"], published(e["topic"])
+              topic_live = os.path.join(topic, "index.html")
+              topic_staged = os.path.join(STAGE, topic, "index.html")
+              if eps:
+                  if not os.path.exists(topic_live):
+                      if not os.path.exists(topic_staged):
+                          raise SystemExit("no topic page for " + topic)
+                      mv(topic_staged, topic_live)
+                  set_posts(topic_live, [card_li(x, True) for x in eps])
+                  s = read("index.html")
+                  if '<section class="topic" id="%s">' % topic not in s:
+                      if not e["before"] or e["before"] not in s:
+                          raise SystemExit("no home anchor to insert the %s section at" % topic)
+                      section = ('<section class="topic" id="%s">\n<h2><a href="/%s/">%s</a></h2>\n'
+                                 '<ul class="posts"></ul>\n</section>\n') % (topic, topic, e["topic_name"])
+                      write("index.html", s.replace(e["before"], section + e["before"], 1))
+                  s = read("index.html")
+                  m = re.search(r'<section class="topic" id="%s">.*?</section>' % re.escape(topic), s, re.S)
+                  if not m:
+                      raise SystemExit("home section missing after insert: " + topic)
+                  block = m.group(0)
+                  i = block.find('<ul class="posts">')
+                  j = block.find("</ul>", i)
+                  newblock = block[:i] + '<ul class="posts">' + "".join(card_li(x, False) for x in eps) + block[j:]
+                  write("index.html", s.replace(block, newblock, 1))
+                  sitemap_add(BASE + "/%s/" % topic)
+              else:
+                  if os.path.exists(topic_live):
+                      mv(topic_live, topic_staged)
+                  drop_home_section(topic)
+                  sitemap_remove(BASE + "/%s/" % topic)
+
+
+          def sitemap_add(url):
+              s = read("sitemap.xml")
+              if "<loc>%s</loc>" % url in s:
+                  return
+              write("sitemap.xml", s.replace("</urlset>", " <url><loc>%s</loc></url>\n</urlset>" % url, 1))
+
+
+          def sitemap_remove(url):
+              s = read("sitemap.xml")
+              needle = "<loc>%s</loc>" % url
+              lines = [ln for ln in s.splitlines(True) if needle not in ln]
+              if len(lines) != len(s.splitlines(True)):
+                  write("sitemap.xml", "".join(lines))
+
+
+          def main():
+              now = datetime.datetime.now(datetime.timezone.utc)
+              # A slot a few minutes away: wait for it so the page appears at its own minute.
+              soon = [slot(e) for e in EPISODES
+                      if datetime.timedelta(0) < slot(e) - now <= datetime.timedelta(seconds=WAIT_MAX)]
+              if soon:
+                  wait = (min(soon) - now).total_seconds()
+                  print("waiting %.0fs for the next slot" % wait)
+                  time.sleep(wait + 1)
+                  now = datetime.datetime.now(datetime.timezone.utc)
+              print("now (UTC):", now.isoformat(timespec="seconds"))
+
+              changed, blocked = [], []
+              for e in sorted(EPISODES, key=lambda x: x["at"]):
+                  label = "ep%d %s" % (e["ep"], e["topic"])
+                  due = slot(e) <= now
+                  live = os.path.exists(live_page(e))
+                  if not due:
+                      if live:
+                          print("taking down, slot not reached:", label)
+                          mv(e["page"], os.path.join(STAGE, e["page"]))
+                          sync_topic(e)
+                          sitemap_remove(BASE + "/%s/" % e["page"])
+                          changed.append("took down " + label)
+                      else:
+                          print("held back:", label)
+                      continue
+                  if not e["video"]:
+                      if live and 'class="video"' in read(live_page(e)):
+                          print("already live with its video:", label)
+                          sync_topic(e)
+                          sitemap_add(BASE + "/%s/" % e["page"])
+                          continue
+                      blocked.append(label)
+                      print("BLOCKED, no video data:", label)
+                      continue
+                  if live:
+                      if inject_video(live_page(e), e["video"], e["at"]):
+                          print("added the video block to the live page:", label)
+                          changed.append("video block " + label)
+                      else:
+                          print("already live with its video:", label)
+                  else:
+                      if not os.path.exists(staged_page(e)):
+                          blocked.append(label)
+                          print("BLOCKED, no staged page:", label)
+                          continue
+                      inject_video(staged_page(e), e["video"], e["at"])
+                      mv(os.path.join(STAGE, e["page"]), e["page"])
+                      print("published:", label)
+                      changed.append("published " + label)
+                  sync_topic(e)
+                  sitemap_add(BASE + "/%s/" % e["page"])
+
+              print("changes:", ", ".join(changed) if changed else "none")
+              if blocked:
+                  print("blocked:", ", ".join(blocked))
+                  return 1
+              return 0
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PYEOF
+          python3 /tmp/publish_due.py | tee /tmp/out.txt
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          if git status --porcelain | grep -q .; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "changed=0" >> "$GITHUB_OUTPUT"; fi
+          exit 0
+
+      - name: Commit and push
+        if: steps.pub.outputs.changed == '1'
+        run: |
+          set -e
+          git config user.name "tier3-scheduler"
+          git config user.email "noreply@users.noreply.github.com"
+          git add -A
+          SUMMARY=$(grep '^changes:' /tmp/out.txt | sed 's/^changes: //')
+          git commit -m "Episode pages: $SUMMARY"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed"; exit 0
+            fi
+            sleep 10
+          done
+          echo "push failed"; exit 1
+
+      - name: Fail when a slot is due but its video data is missing
+        if: steps.pub.outputs.status != '0'
+        run: |
+          echo "A slot has passed and its page has no video data, so nothing was published for it."
+          cat /tmp/out.txt
+          exit 1
