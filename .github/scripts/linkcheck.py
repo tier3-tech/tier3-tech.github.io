@@ -6,7 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 SITE = "https://tier3-tech.github.io/"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 tier3-linkcheck"
 
-pages = sorted(glob.glob("**/*.html", recursive=True))
+# Pages under _unpublished/ are drafts that Pages never serves, so links inside them are
+# not the site links. Checking them reports 404s for pages that are not published yet.
+pages = sorted(p for p in glob.glob("**/*.html", recursive=True) if not p.startswith("_unpublished/"))
 links = {}  # url -> set(pages)
 for p in pages:
     s = open(p, encoding="utf-8").read()
