@@ -8,9 +8,9 @@
  <url><loc>https://tier3-tech.github.io/git/</loc><lastmod>2026-12-01</lastmod></url>
  <url><loc>https://tier3-tech.github.io/git/fatal-detected-dubious-ownership/</loc><lastmod>2026-12-04</lastmod></url>
  <url><loc>https://tier3-tech.github.io/docker/</loc><lastmod>2026-12-05</lastmod></url>
- <url><loc>https://tier3-tech.github.io/docker/docker-group-root/</loc><lastmod>2026-12-04</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/docker/docker-group-root/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/nginx/</loc><lastmod>2026-12-01</lastmod></url>
- <url><loc>https://tier3-tech.github.io/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/</loc><lastmod>2026-12-04</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/pip/</loc><lastmod>2026-12-01</lastmod></url>
  <url><loc>https://tier3-tech.github.io/pip/pip-error-externally-managed-environment/</loc><lastmod>2026-12-06</lastmod></url>
  <url><loc>https://tier3-tech.github.io/ssh/</loc><lastmod>2026-12-01</lastmod></url>
@@ -31,7 +31,7 @@
  <url><loc>https://tier3-tech.github.io/kubernetes/</loc><lastmod>2026-12-07</lastmod></url>
  <url><loc>https://tier3-tech.github.io/kubernetes/pod-crashloopbackoff-find-the-real-cause/</loc><lastmod>2026-12-07</lastmod></url>
  <url><loc>https://tier3-tech.github.io/routing/</loc><lastmod>2026-12-07</lastmod></url>
- <url><loc>https://tier3-tech.github.io/routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter/</loc><lastmod>2026-12-08</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/arp/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/arp/arp-spoofing-two-ip-addresses-one-mac/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
