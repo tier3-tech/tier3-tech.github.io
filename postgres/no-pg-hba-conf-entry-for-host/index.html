@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FATAL: no pg_hba.conf entry for host (Postgres fix) | Tier Three</title>
-<meta name="description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live.">
-<meta name="keywords" content="no pg_hba.conf entry for host, FATAL no pg_hba.conf entry, SQLSTATE 28000, pg_hba.conf, postgres connection refused, psql connection failed, postgres authentication failed, pg_hba.conf rejects connection, host-based authentication, pg_hba_file_rules, postgresql docker connection">
+<title>FATAL: no pg_hba.conf entry for host (Postgres, RDS, Azure) | Tier Three</title>
+<meta name="description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). The rule to add, the reload, and why RDS and Azure refuse it with no encryption.">
+<meta name="keywords" content="no pg_hba.conf entry for host, no pg_hba.conf entry for host RDS, no pg_hba.conf entry no encryption, SSL off, rds.force_ssl, require_secure_transport, sslmode=require, SQLSTATE 28000, pg_hba.conf, postgres authentication failed, pg_hba.conf rejects connection, pg_hba_file_rules, postgresql docker connection">
 <meta property="og:title" content="FATAL: no pg_hba.conf entry for host (Postgres fix) | Tier Three">
-<meta property="og:description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). What the line means, the pg_hba.conf rule to add, the reload, and the fix tested live.">
+<meta property="og:description" content="psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). The rule to add, the reload, and why RDS and Azure refuse it with no encryption">
 <link rel="canonical" href="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:url" content="https://tier3-tech.github.io/postgres/no-pg-hba-conf-entry-for-host/">
 <meta property="og:type" content="article">
@@ -274,6 +274,70 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
 
 <p>Keep the line as narrow as you can: a single address beats a subnet, and a named database and user beat <code>all</code>.</p>
 
+<h2>On RDS and Azure, the same line means TLS</h2>
+
+<p>The most common shape of this error on a managed database is "it works from psql, but the application cannot connect". <code>psql</code> asks for TLS by default (<code>sslmode=prefer</code>), and many drivers and ORMs do not. When the server has been told to accept TLS connections only, the first gets in and the second is refused.</p>
+
+<p>You cannot edit <code>pg_hba.conf</code> on RDS or on Azure Database for PostgreSQL. The provider writes it. RDS builds it from the parameter group, where <code>rds.force_ssl = 1</code> makes the instance accept TLS connections only. Azure enforces TLS by default and exposes the switch as the <code>require_secure_transport</code> server parameter. What both produce is one rule of the shape <code>hostssl</code>, the rule type in the section above.</p>
+
+<p>We did not run an RDS or an Azure instance for this page. The two sections below reproduce that rule on a local PostgreSQL 14.25 server instead, so nothing here is quoted from a console we do not have. Every command and every line of output is from that run.</p>
+
+<h3>What a client that does not ask for TLS gets</h3>
+
+<pre class="session"><code>dev$ psql "host=127.0.0.1 port=55432 dbname=appdb user=app password=apppw sslmode=disable" -c "select 1;"
+psql: error: connection to server at "127.0.0.1", port 55432 failed: FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "app", database "appdb", no encryption</code></pre>
+
+<p>The server logs the refusal as well, which is where you can still find it when the application swallows the message:</p>
+
+<pre><code>2026-12-09 23:01:18.811 EET [1182] FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "app", database "appdb", no encryption</code></pre>
+
+<p>The same user, the same rule, with psql's default <code>sslmode=prefer</code>. It gets in, and the session reports TLS:</p>
+
+<pre class="session"><code>dev$ psql "host=127.0.0.1 port=55432 dbname=appdb user=app password=apppw sslmode=prefer" -c "select ssl from pg_stat_ssl where pid = pg_backend_pid();"
+ ssl
+-----
+ t
+(1 row)</code></pre>
+
+<p>And <code>sslmode=require</code>, the same connection with TLS made mandatory on the client side:</p>
+
+<pre class="session"><code>dev$ psql "host=127.0.0.1 port=55432 dbname=appdb user=app password=apppw sslmode=require" -c "select ssl, version, cipher from pg_stat_ssl where pid = pg_backend_pid();"
+ ssl | version |         cipher
+-----+---------+------------------------
+ t   | TLSv1.3 | TLS_AES_256_GCM_SHA384
+(1 row)</code></pre>
+
+<h3>The other direction, and why the last field matters</h3>
+
+<p>The rule type decides which way it refuses. Change <code>hostssl</code> to <code>hostnossl</code> and the client that asks for TLS is the one turned away. The message ends differently:</p>
+
+<pre class="session"><code>dev$ psql "host=127.0.0.1 port=55432 dbname=appdb user=app password=apppw sslmode=require" -c "select 1;"
+psql: error: connection to server at "127.0.0.1", port 55432 failed: FATAL:  no pg_hba.conf entry for host "127.0.0.1", user "app", database "appdb", SSL encryption</code></pre>
+
+<p>So read the last field as the direction of the refusal. <code>no encryption</code> means the client did not offer TLS. <code>SSL encryption</code> means it did, and the rule refused it. A plain <code>host</code> line accepts both, which is why a file can look correct and still turn a client away in either direction. <code>pg_hba_file_rules</code> names the type of every line, so you do not have to open the file:</p>
+
+<pre class="session"><code>postgres=# select line_number, type, database, user_name, address, auth_method from pg_hba_file_rules order by line_number;
+ line_number |  type   | database | user_name |  address  |  auth_method
+-------------+---------+----------+-----------+-----------+---------------
+           1 | local   | {all}    | {all}     |           | trust
+           2 | hostssl | {appdb}  | {app}     | 127.0.0.1 | scram-sha-256
+           3 | host    | {appdb}  | {app}     | 127.0.0.1 | scram-sha-256
+(3 rows)</code></pre>
+
+<p>Microsoft's support article for this error shows the same refusal with the last field reading <code>SSL off</code> instead of <code>no encryption</code>, so do not expect one fixed string on every server. What the field tells you is which side refused TLS, and that part does not change.</p>
+
+<h3>What to change, on the client or on the provider</h3>
+
+<div class="tbl"><table>
+  <tr><th>Where you are</th><th>Keep TLS, fix the client</th><th>Allow plaintext instead</th></tr>
+  <tr><td>RDS</td><td>Add <code>sslmode=require</code> to the connection string, or turn on TLS in the driver</td><td>Set <code>rds.force_ssl</code> to 0 in the parameter group</td></tr>
+  <tr><td>Azure Database for PostgreSQL</td><td>The same client change</td><td>Set the <code>require_secure_transport</code> parameter to <code>OFF</code></td></tr>
+</table></div>
+
+<p>Fix the client. The client change is one connection-string edit, it keeps the protection the provider turned on for a reason, and it is the only one of the two that survives someone else tightening the parameter group later. Turning TLS off makes the error disappear and leaves the password crossing the network in clear text.</p>
+
+<p>On your own server, where you do write the file, the same reasoning holds and the rule type is the switch: <code>hostssl</code> to require TLS, <code>host</code> to allow both. The sections above are the local case, where you have the file in front of you.</p>
+
 <div class="video">
   <h3 style="margin-top:0">Watch it happen live</h3>
   <p style="margin-bottom:0">The companion video runs this exact lab, recorded from one real session, in the order it happened with the clock visible on screen: <strong>Postgres: no pg_hba.conf entry for host | Live Lab, Real Server</strong>. Narration uses a synthetic voice. Commands and outputs shown are from the lab run.</p>
@@ -288,10 +352,15 @@ $ docker exec pg psql -U app -d appdb -c 'select line_number, auth_method, error
   <li><a href="https://www.postgresql.org/docs/current/auth-pg-hba-conf.html">PostgreSQL documentation: The pg_hba.conf File</a></li>
   <li><a href="https://www.postgresql.org/docs/current/view-pg-hba-file-rules.html">PostgreSQL documentation: pg_hba_file_rules</a></li>
   <li><a href="https://www.postgresql.org/docs/current/view-pg-settings.html">PostgreSQL documentation: pg_settings</a></li>
+  <li><a href="https://www.postgresql.org/docs/current/libpq-connect.html">PostgreSQL documentation: sslmode and connection settings</a></li>
+  <li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html">AWS documentation: Using SSL/TLS to encrypt a connection to a DB instance</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-networking-ssl-tls">Microsoft Learn: TLS in Azure Database for PostgreSQL flexible server</a></li>
+  <li><a href="https://stackoverflow.com/questions/77298248/why-is-my-aws-rds-server-giving-me-this-no-encryption-error-when-connecting">Stack Overflow: the "no encryption" error on RDS, and rds.force_ssl</a></li>
+  <li><a href="https://techcommunity.microsoft.com/blog/azuredbsupport/azure-postgresql-lesson-learned-4-fix-connection-error-no-pg-hba-conf-entry-ssl-/4465593">Microsoft tech community: Fix connection error, no pg_hba.conf entry (SSL off)</a></li>
 </ul>
 
 <h2>Related guides</h2><ul><li><a href="/redis/redis-misconf-myth/">Redis: MISCONF Redis is configured to save RDB snapshots</a></li><li><a href="/kill/kill-9-sure-way-to-stop-a-process/">kill -9: is it the sure way to stop a process?</a></li><li><a href="/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/">nginx 502 Bad Gateway: connect() failed (111: Connection refused)</a></li></ul>
-<p class="tags"><span>#PostgreSQL</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
+<p class="tags"><span>#PostgreSQL</span> <span>#Amazon RDS</span> <span>#Azure Database for PostgreSQL</span> <span>#sslmode</span> <span>#pg_hba.conf</span> <span>#no pg_hba.conf entry for host</span> <span>#SQLSTATE 28000</span> <span>#postgres connection failed</span> <span>#psql error</span> <span>#postgres authentication</span> <span>#pg_hba_file_rules</span> <span>#Docker</span> <span>#database administration</span>
 </p>
 
 </div></main>
