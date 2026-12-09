@@ -14,7 +14,7 @@ PING 10.0.1.1 (10.0.1.1) from 192.168.50.10 : 56(84) bytes of data.
 
 --- 10.0.1.1 ping statistics ---
 3 packets transmitted, 0 received, 100% packet loss, time 2059ms</code></pre>
-<p>One real cause is asymmetric routing: the request comes in on one network interface, and the reply would leave on another. That is legal. But the kernel can drop such packets on purpose, with the reverse path filter, the <code>rp_filter</code> setting, when it is in strict mode.</p>
+<p>Three requests leave the client. Nothing comes back, and nothing on the server looks wrong.</p>
 <p>People search for it as "ping works one way", "rp_filter drops packets", "asymmetric routing packets dropped" and "requests arrive but no reply".</p>
 <h2>How it happens</h2>
 <p>The kernel documentation for <code>rp_filter</code> lists three values: 0 for no source validation, 1 for strict mode, and 2 for loose mode (both defined in RFC 3704). In strict mode, each incoming packet is tested against the routing table. If the interface it came in on is not the best way back to the sender, the check fails and the packet is discarded by default. In loose mode, the check fails only if the sender is not reachable through any interface at all.</p>
