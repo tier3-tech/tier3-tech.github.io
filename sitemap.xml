@@ -11,7 +11,7 @@
  <url><loc>https://tier3-tech.github.io/docker/docker-group-root/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/nginx/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/nginx/nginx-502-bad-gateway-connect-failed-111-connection-refused-upstream/</loc><lastmod>2026-12-09</lastmod></url>
- <url><loc>https://tier3-tech.github.io/pip/</loc><lastmod>2026-12-01</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/pip/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/pip/pip-error-externally-managed-environment/</loc><lastmod>2026-12-06</lastmod></url>
  <url><loc>https://tier3-tech.github.io/ssh/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/ssh/unprotected-private-key-file-permissions-too-open/</loc><lastmod>2026-12-06</lastmod></url>
@@ -20,13 +20,13 @@
  <url><loc>https://tier3-tech.github.io/kill/kill-9-sure-way-to-stop-a-process/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/rsync/</loc><lastmod>2026-12-03</lastmod></url>
  <url><loc>https://tier3-tech.github.io/rsync/is-a-synced-copy-a-backup/</loc><lastmod>2026-12-04</lastmod></url>
- <url><loc>https://tier3-tech.github.io/chmod/</loc><lastmod>2026-12-03</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/chmod/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/chmod/can-a-read-only-file-be-deleted/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/rm/</loc><lastmod>2026-12-03</lastmod></url>
  <url><loc>https://tier3-tech.github.io/rm/is-a-deleted-file-really-gone-forever/</loc><lastmod>2026-12-06</lastmod></url>
  <url><loc>https://tier3-tech.github.io/ssl/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/ssl/certificate-has-expired-unable-to-get-local-issuer-certificate/</loc><lastmod>2026-12-09</lastmod></url>
- <url><loc>https://tier3-tech.github.io/shared-libraries/</loc><lastmod>2026-12-04</lastmod></url>
+ <url><loc>https://tier3-tech.github.io/shared-libraries/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/shared-libraries/error-while-loading-shared-libraries-cannot-open-shared-object-file/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/kubernetes/</loc><lastmod>2026-12-09</lastmod></url>
  <url><loc>https://tier3-tech.github.io/kubernetes/pod-crashloopbackoff-find-the-real-cause/</loc><lastmod>2026-12-09</lastmod></url>
