@@ -10,7 +10,7 @@
   "card_desc": "Three pods that crash for three different reasons, and the three commands that show the cause.",
   "video": {
    "id": "lO80Voifugc",
-   "title": "Kubernetes pod CrashLoopBackOff: how to find the real cause (3 cases)",
+   "title": "Kubernetes CrashLoopBackOff: find the real cause in the logs",
    "duration": "PT6M37S",
    "vdesc": "CrashLoopBackOff is a status, not the error. describe and logs --previous show whether the app exited, ran out of memory, or failed a health check.",
    "chapters": [
@@ -68,11 +68,11 @@
   "topic": "routing",
   "topic_name": "Routing",
   "before": "<!-- NEW-TOPIC-HERE -->",
-  "card_title": "Requests arrive, no replies leave: asymmetric routing and rp_filter",
-  "card_desc": "Requests arrive, no replies leave, and the kernel drops the packet on purpose. The counter, the route check, and two fixes.",
+  "card_title": "Asymmetric routing: ping works one way, replies never arrive",
+  "card_desc": "Asymmetric routing: the request arrives on one interface, the reply would leave on another, so strict rp_filter drops the packet. Two fixes, tested live.",
   "video": {
    "id": "OInYbuUyCik",
-   "title": "Ping works one way, replies never arrive: asymmetric routing and rp_filter | Live Lab",
+   "title": "Asymmetric routing: ping works one way, replies never arrive",
    "duration": "PT4M43S",
    "vdesc": "Ping leaves and never comes back while both machines look healthy. Strict rp_filter drops the reply because the reverse route points at the other cable. The drop counter proves it; loose mode or symmetric routes fix it.",
    "chapters": [
