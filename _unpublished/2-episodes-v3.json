@@ -338,5 +338,121 @@
     ]
    ]
   }
+ },
+ {
+  "ep": 9,
+  "at": "2026-12-09T09:00:00Z",
+  "page": "docker/docker-group-root",
+  "topic": "docker",
+  "topic_name": "Docker",
+  "before": null,
+  "card_title": "Docker permission denied: what usermod -aG docker really does",
+  "card_desc": "Got permission denied while trying to connect to the Docker daemon socket, or the newer \"docker API\" wording. Why the docker group means root, and safer fixes.",
+  "video": {
+   "id": "Oaevxdbmcvg",
+   "title": "Docker permission denied: what usermod -aG docker really does",
+   "duration": "PT2M29S",
+   "vdesc": "A test user with no admin rights joins the docker group and reads a root-only file. The session, step by step.",
+   "chapters": [
+    [
+     "0:00",
+     "The error and the answer"
+    ],
+    [
+     "0:25",
+     "The lab"
+    ],
+    [
+     "0:43",
+     "The top answer"
+    ],
+    [
+     "0:57",
+     "The test"
+    ],
+    [
+     "1:17",
+     "What Docker says"
+    ],
+    [
+     "1:27",
+     "The second answer"
+    ],
+    [
+     "1:44",
+     "Put it back"
+    ],
+    [
+     "2:00",
+     "When it is fine"
+    ],
+    [
+     "2:11",
+     "Close"
+    ]
+   ]
+  }
+ },
+ {
+  "ep": 10,
+  "at": "2026-12-03T00:00:00Z",
+  "page": "docker/docker-conflict-container-name-already-in-use",
+  "topic": "docker",
+  "topic_name": "Docker",
+  "before": null,
+  "card_title": "Docker: Conflict. The container name is already in use by container",
+  "card_desc": "What the conflict means, why docker ps can look empty, and four ways out: remove, restart, --rm, or rename.",
+  "video": {
+   "id": "OEOoEvw0-lw",
+   "title": "Docker Conflict: container name already in use",
+   "duration": "PT8M8S",
+   "vdesc": "docker run fails with Conflict: the container name is already in use. Find the owner with docker ps -a, then remove it, restart it, rename it, or use --rm for one-off jobs.",
+   "chapters": [
+    [
+     "0:00",
+     "Intro"
+    ],
+    [
+     "0:35",
+     "The lab"
+    ],
+    [
+     "1:12",
+     "A named container"
+    ],
+    [
+     "1:49",
+     "Running it again"
+    ],
+    [
+     "2:27",
+     "The rule behind it"
+    ],
+    [
+     "2:51",
+     "Who owns the name?"
+    ],
+    [
+     "3:25",
+     "Remove it"
+    ],
+    [
+     "4:14",
+     "A container that finished"
+    ],
+    [
+     "6:10",
+     "Another pattern"
+    ],
+    [
+     "6:44",
+     "Rename the old one"
+    ],
+    [
+     "7:41",
+     "Recap"
+    ]
+   ]
+  }
  }
 ]
