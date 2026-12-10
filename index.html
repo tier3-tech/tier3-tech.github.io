@@ -56,7 +56,7 @@
 <section class="topic" id="postgresql">
 <h2><a href="/postgres/">PostgreSQL</a></h2>
 <ul class="posts">
-  <li><a href="/postgres/no-pg-hba-conf-entry-for-host/">Postgres "no pg_hba.conf entry for host" (SQLSTATE 28000): what it means and how to fix it</a><span class="d">Why the connection is refused and the step-by-step fix, run in a live lab.</span></li>
+  <li><a href="/postgres/no-pg-hba-conf-entry-for-host/">FATAL: no pg_hba.conf entry for host (Postgres, RDS, Azure)</a><span class="d">psql fails with FATAL: no pg_hba.conf entry for host (SQLSTATE 28000). The rule to add, the reload, and why RDS and Azure refuse it with no encryption.</span></li>
 </ul>
 </section>
 <section class="topic" id="redis">
@@ -109,11 +109,11 @@
 </section>
 <section class="topic" id="shared-libraries">
 <h2><a href="/shared-libraries/">Shared libraries</a></h2>
-<ul class="posts"><li><a href="/shared-libraries/error-while-loading-shared-libraries-cannot-open-shared-object-file/">error while loading shared libraries: libgreet.so.1: cannot open shared object file</a><span class="d">The library file is there, but the loader does not look in that folder. Find it with ldd and fix it two ways.</span></li></ul>
+<ul class="posts"><li><a href="/shared-libraries/error-while-loading-shared-libraries-cannot-open-shared-object-file/">libnsl.so.1: cannot open shared object file (Linux fix)</a><span class="d">error while loading shared libraries: libnsl.so.1 means the loader cannot find the library. Two fixes we ran, and the same message for libssl.so.1.1 and libcrypt.so.1.</span></li></ul>
 </section>
 <section class="topic" id="routing">
 <h2><a href="/routing/">Routing</a></h2>
-<ul class="posts"><li><a href="/routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter/">Requests arrive, no replies leave: asymmetric routing and rp_filter</a><span class="d">Requests arrive, no replies leave, and the kernel drops the packet on purpose. The counter, the route check, and two fixes.</span></li></ul>
+<ul class="posts"><li><a href="/routing/requests-arrive-no-replies-leave-asymmetric-routing-rp-filter/">Asymmetric routing: ping works one way, replies never arrive</a><span class="d">Asymmetric routing: the request arrives on one interface, the reply would leave on another, so strict rp_filter drops the packet. Two fixes, tested live.</span></li></ul>
 </section>
 <section class="topic" id="arp">
 <h2><a href="/arp/">ARP</a></h2>
