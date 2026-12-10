@@ -134,7 +134,7 @@
   "card_desc": "The gateway MAC changed and two addresses share one. Read the neighbor table, prove the poisoning, and pin the real entry.",
   "video": {
    "id": "DKiXdPiM8mw",
-   "title": "ARP spoofing explained: the gateway MAC changes, how to see it and fix it | Live Lab",
+   "title": "ARP spoofing explained: the gateway MAC changes, how to see it and fix it",
    "duration": "PT3M39S",
    "vdesc": "The gateway MAC changes and two IP addresses point at one MAC. The neighbor table shows the poisoning as it happens; a permanent ARP entry on the client makes the attack bounce off.",
    "chapters": [
@@ -188,7 +188,7 @@
   "card_desc": "Works, drops, works again: two devices hold one IP address. Prove it with arping, and check before you assign.",
   "video": {
    "id": "XZhjPjc8xyE",
-   "title": "IP address conflict: how to find the duplicate device with arping | Live Lab",
+   "title": "IP address conflict: how to find the duplicate device with arping",
    "duration": "PT3M17S",
    "vdesc": "Works, drops, works again: two machines hold one address. arping shows both answers to one IP, and the fix is to renumber one device.",
    "chapters": [
@@ -238,7 +238,7 @@
   "card_desc": "One error, three causes: the daemon is down, the client points at the wrong socket, or daemon.json is broken. Read the path in the error.",
   "video": {
    "id": "C9XA0WzCB4g",
-   "title": "Cannot connect to the Docker daemon: three causes and fixes | Live Lab",
+   "title": "Cannot connect to the Docker daemon: three causes and fixes",
    "duration": "PT3M56S",
    "vdesc": "One error, three causes: the daemon is down, the client points at the wrong socket, or daemon.json is broken. The path in the error tells you which side to check first.",
    "chapters": [
@@ -292,7 +292,7 @@
   "card_desc": "One error line, two causes: the server is not running, or the client uses another socket path. Read the path, then fix the right side.",
   "video": {
    "id": "cLxaOpIODqk",
-   "title": "ERROR 2002 (HY000): can't connect to local MySQL server through socket | Live Lab",
+   "title": "ERROR 2002 (HY000): can't connect to local MySQL server through socket",
    "duration": "PT4M8S",
    "vdesc": "One error line, two causes: the server is not running, or the client uses a different socket path. The path in the error and the number in brackets tell you which side to fix.",
    "chapters": [
